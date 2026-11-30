@@ -5,3 +5,4 @@ tmp*.json
 hint*.json
 cand[1-9].json
 en[0-9].txt
+alt/

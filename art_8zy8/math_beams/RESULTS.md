@@ -127,7 +127,13 @@ A model restricted to depth ≤ 1 (`cpband.py`) finds the same 42 at n = 12 as t
 for n = 9, 10, 11 and 12 (COMPUTED: 17 lights are infeasible at n = 9, 665 s; 19 at n = 10, 1327 s; 21 at n = 11,
 1760 s; 23 at n = 12, 573 s; so 18 ≤ f(9) ≤ 25, 20 ≤ f(10) ≤ 30, 22 ≤ f(11) ≤ 36, 24 ≤ f(12) ≤ 42) and for n ≥ 15 (PROVED: LB(n) ≥ 2n by direct evaluation for 15 ≤ n ≤ 3000, and for n ≥ 50 by hand — 2n − 1 beams fit in
 the first R = ⌈√(n/2)⌉ shells of at most 8r bearings each, which light at most 8R(n − 1) < n² islands), so it is open
-only for n = 13 and 14 (searches for these were still running when this was written; see the end of the file).
+only for n = 13 (a search for it was still running when this was written; see the end of the file).
+
+*n = 14 by hand (PROVED).* The 27 bearings of longest reach on a 14 × 14 sea (8 of step 1 reaching 13, 8 of step 2
+reaching 6, 11 of step 3 reaching 4) light 104 + 48 + 44 = 196 = 14² islands, so 27 lights would need every one of
+them at full reach and no island lit twice. But a beam with bearing (1, 1) lights 13 islands only on the main diagonal,
+from (0,0) to (13,13), and one with bearing (−1, −1) only on the same diagonal the other way; together they light the
+twelve inner islands twice. Hence f(14) ≥ 28.
 
 **Conjecture B.** Every minimum arrangement for n ≥ 5 uses all eight bearings of step 1. (True for n = 5, 6, 7.)
 

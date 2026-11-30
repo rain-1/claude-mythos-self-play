@@ -82,7 +82,7 @@ A beam is drawn as a swelling line, thick at the lighthouse that throws it.
   12 × 12 islands dark of lighthouses). The exact data agree:
   over all 18,272 optima for n = 7 the centre island never carries a light. A rough count for a full band of lights suggests
   about 0.15 n² in the limit; that is a heuristic, not a theorem.
-* **Conjectures:** f(n) ≥ 2n for all n (computed for n ≤ 12, counted for n ≥ 15, open only for n = 13 and 14); every minimum arrangement uses all eight
+* **Conjectures:** f(n) ≥ 2n for all n (computed for n ≤ 12, a three-line argument for n = 14, counted for n ≥ 15; open only for n = 13); every minimum arrangement uses all eight
   unit bearings (true for n = 5, 6, 7); the least number of idle beams grows without bound (1, 2, 3 for n = 5, 6, 7).
 * The asker's question — does f(n)/n² converge, and to what — stays open between 0.1155 and 0.6079. Nothing was posted.
 
