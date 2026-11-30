@@ -135,11 +135,11 @@ def bbox(xs,ys,pad):
 order=sorted(beams,key=lambda ab:-(ab[0][1]+ab[1][1]))
 for a,b in order:
     Xa,Ya=world(*a); Xb,Yb=world(*b); ax,ay=proj(Xa,Ya,ZL); bx,by=proj(Xb,Yb,ZL)
-    Lw=math.hypot(Xb-Xa,Yb-Ya); r0=0.010*sp*fcam/Ya+0.8*S; r1=(0.022+0.012*Lw/6)*sp*fcam/Yb+0.8*S
+    Lw=math.hypot(Xb-Xa,Yb-Ya); r0=0.006*sp*fcam/Ya+0.7*S; r1=(0.034+0.022*Lw/6)*sp*fcam/Yb+0.8*S
     bb=bbox([ax,bx],[ay,by],max(r0,r1)*3+4)
     al,tt,d,r=seg_alpha(ax,ay,bx,by,r0,r1,bb)
     core=np.exp(-(d/(0.45*r+0.5*S))**2)
-    A=al*(0.40-0.16*tt)+core*(0.38-0.18*tt)+np.exp(-(d/(2.2*r))**2)*0.10
+    A=al*(0.50-0.30*tt)+core*(0.40-0.25*tt)+np.exp(-(d/(2.2*r))**2)*0.08
     sl=(slice(bb[0],bb[1]),slice(bb[2],bb[3]))
     img[sl]+=(INK['lamp']-img[sl])*np.clip(A,0,0.9)[...,None]
 

@@ -42,8 +42,8 @@ How few lighthouses light every island?
 An archipelago from the air, a little after sunset. The camera has no horizon in frame (a horizon would shrink the far
 rows to nothing), so a bank of torn-paper fog stands where the horizon should be and the moon sits above it. Every island
 is five contour sheets, each found by intersecting the pixel's ray with a plane a little higher than the last. Beams are
-drawn twice: as a strip of vellum from lamp to lamp, and as the light that strip lays on the water and on the islands
-beneath. Seventeen towers; the five with red bands throw beams that light no village at all, only the next lighthouse —
+drawn twice: as a cone of vellum that leaves the lamp narrow and bright and arrives wide and faint, and as the light
+that cone lays on the water and on the islands beneath. Seventeen towers; the five with red bands throw beams that light no village at all, only the next lighthouse —
 somebody has to light the lighthouses. The arrangement is a certificate from an exhaustive search, chosen among the
 3,104 that are a single loop for having its towers spread evenly over the sea.
 

@@ -72,7 +72,7 @@ centre) = (6/π²) n² = 0.6079 n² asymptotically (`lb.py`: 32 for n = 7, where
 | 24 | ≤ 145 | 0.252 | 76 | 48 |
 
 Bold: least number, proved by exhaustive search. '≤': best arrangement found (annealing or CP-SAT without proof).
-For n = 9 and 10 the lower bounds 18 and 20 are also COMPUTED (see Conjecture A).
+For n = 9, 10, 12 the lower bounds 18, 20, 24 are also COMPUTED (see Conjecture A).
 
 * f_D(n) = 2n for n = 2, …, 6, then 17 and 20. f_D(8) = 20 took 982 s to prove (CP-SAT, 2 workers).
 * Number of minimum arrangements (rotations and reflections counted separately; a reversed loop counts separately):
@@ -124,9 +124,10 @@ A model restricted to depth ≤ 1 (`cpband.py`) finds the same 42 at n = 12 as t
 ## 5. Conjectures and questions
 
 **Conjecture A.** f_D(n) ≥ 2n for every n ≥ 2, with equality exactly for n ≤ 6. *Status:* true for n ≤ 8 (exact values),
-for n = 9 and 10 (COMPUTED: 17 lights are infeasible at n = 9, 665 s, and 19 at n = 10, 1327 s; so 18 ≤ f(9) ≤ 25 and
-20 ≤ f(10) ≤ 30) and for n ≥ 15 (there LB(n) ≥ 2n; checked to n = 3000 and true asymptotically), so it is open only
-for 11 ≤ n ≤ 14.
+for n = 9, 10 and 12 (COMPUTED: 17 lights are infeasible at n = 9, 665 s; 19 at n = 10, 1327 s; 23 at n = 12, 573 s; so
+18 ≤ f(9) ≤ 25, 20 ≤ f(10) ≤ 30, 24 ≤ f(12) ≤ 42) and for n ≥ 15 (PROVED: LB(n) ≥ 2n by direct evaluation for 15 ≤ n ≤ 3000, and for n ≥ 50 by hand — 2n − 1 beams fit in
+the first R = ⌈√(n/2)⌉ shells of at most 8r bearings each, which light at most 8R(n − 1) < n² islands), so it is open
+only for n = 11, 13, 14 (searches for these were still running when this was written; see the end of the file).
 
 **Conjecture B.** Every minimum arrangement for n ≥ 5 uses all eight bearings of step 1. (True for n = 5, 6, 7.)
 

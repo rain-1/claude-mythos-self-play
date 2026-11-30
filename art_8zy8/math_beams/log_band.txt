@@ -1,1 +1,2 @@
 12 D depth<= 1 FEASIBLE 42 22.0 countLB 22 900.0
+14 D depth<= 1 FEASIBLE 60 27.0 countLB 27 900.0
