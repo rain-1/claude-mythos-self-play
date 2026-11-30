@@ -127,7 +127,8 @@ A model restricted to depth ≤ 1 (`cpband.py`) finds the same 42 at n = 12 as t
 for n = 9, 10, 11 and 12 (COMPUTED: 17 lights are infeasible at n = 9, 665 s; 19 at n = 10, 1327 s; 21 at n = 11,
 1760 s; 23 at n = 12, 573 s; so 18 ≤ f(9) ≤ 25, 20 ≤ f(10) ≤ 30, 22 ≤ f(11) ≤ 36, 24 ≤ f(12) ≤ 42) and for n ≥ 15 (PROVED: LB(n) ≥ 2n by direct evaluation for 15 ≤ n ≤ 3000, and for n ≥ 50 by hand — 2n − 1 beams fit in
 the first R = ⌈√(n/2)⌉ shells of at most 8r bearings each, which light at most 8R(n − 1) < n² islands), so it is open
-only for n = 13 (a search for it was still running when this was written; see the end of the file).
+only for n = 13 (the search 'at most 25 lights at n = 13' was stopped unfinished after 2 h 10 min on one worker and
+1 h 30 min on two; see the end of the file).
 
 *n = 14 by hand (PROVED).* The 27 bearings of longest reach on a 14 × 14 sea (8 of step 1 reaching 13, 8 of step 2
 reaching 6, 11 of step 3 reaching 4) light 104 + 48 + 44 = 196 = 14² islands, so 27 lights would need every one of
@@ -170,3 +171,11 @@ Nothing was posted to MathOverflow.
 `cp.py` (CP-SAT model; `cp.py n D|U seconds workers [hint.json]`), `allopt.py` (all minimum arrangements), `verify.py`
 (independent checker), `lb.py` (the count and the star), `sa.cpp` (annealer), `stats.py`, `choose.py`, `mktable.py`,
 `sol_*.json` (certificates), `enum_D*.json` (all minimum arrangements, n ≤ 7), `best_*.txt` (annealed).
+
+## State at the end of the run
+* f(n) ≥ 2n: COMPUTED for n ≤ 12 (exact values to n = 8; infeasibility of 2n − 1 lights for n = 9, 10, 11, 12 in 665, 1327,
+  1760, 573 s), PROVED by hand for n = 14 and for n ≥ 15. **Only n = 13 is open.** There 25 bearings can light 180 ≥ 169
+  islands, so the n = 14 argument leaves a slack of 11; the frame case (all four axis beams at full reach) is excluded
+  by hand — then no other beam can end on the border, and 48 + 40 + 40 + 27 = 155 < 169 — but the other cases are not.
+* Exact f(9): 18 ≤ f(9) ≤ 25; the test 'at most 21 lights' was stopped undecided after 2 h.
+* `cp2.py 13 D 9000 1 - 25` is the command to resume.
