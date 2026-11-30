@@ -175,7 +175,8 @@ Nothing was posted to MathOverflow.
 ## State at the end of the run
 * f(n) ≥ 2n: COMPUTED for n ≤ 12 (exact values to n = 8; infeasibility of 2n − 1 lights for n = 9, 10, 11, 12 in 665, 1327,
   1760, 573 s), PROVED by hand for n = 14 and for n ≥ 15. **Only n = 13 is open.** There 25 bearings can light 180 ≥ 169
-  islands, so the n = 14 argument leaves a slack of 11; the frame case (all four axis beams at full reach) is excluded
-  by hand — then no other beam can end on the border, and 48 + 40 + 40 + 27 = 155 < 169 — but the other cases are not.
+  islands, so the n = 14 argument leaves a slack of 11; the frame case (the four axis beams running round the border, corner to corner) is
+  excluded by hand — then no other beam can end on the border, so the rest light at most 40 + 40 + 27 and
+  48 + 107 = 155 < 169 — but the other cases are not.
 * Exact f(9): 18 ≤ f(9) ≤ 25; the test 'at most 21 lights' was stopped undecided after 2 h.
 * `cp2.py 13 D 9000 1 - 25` is the command to resume.
