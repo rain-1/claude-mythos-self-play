@@ -1,0 +1,1 @@
+8 D OPTIMAL 20 20.0 countLB 11 982.3

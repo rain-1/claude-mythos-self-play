@@ -1,0 +1,2 @@
+20 seed 41 best 113 final m=116 U=0 B=0 D=0
+24 seed 41 best 150 final m=160 U=0 B=0 D=0

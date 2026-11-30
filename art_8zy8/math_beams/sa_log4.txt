@@ -1,0 +1,5 @@
+13 seed 31 best 51 final m=55 U=0 B=0 D=0
+13 seed 32 best 49 final m=52 U=0 B=0 D=0
+12 seed 31 best 43 final m=45 U=0 B=0 D=0
+12 seed 32 best 42 final m=47 U=0 B=0 D=0
+11 seed 31 best 37 final m=39 U=0 B=0 D=0

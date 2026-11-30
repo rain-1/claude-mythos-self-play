@@ -1,0 +1,10 @@
+9 seed 1 best 25 final m=29 U=0 B=0 D=0
+9 seed 2 best 25 final m=27 U=0 B=0 D=0
+9 seed 3 best 27 final m=28 U=0 B=0 D=0
+10 seed 1 best 30 final m=32 U=0 B=0 D=0
+10 seed 2 best 32 final m=32 U=0 B=0 D=0
+10 seed 3 best 32 final m=37 U=0 B=0 D=0
+11 seed 1 best 37 final m=38 U=0 B=0 D=0
+11 seed 2 best 38 final m=38 U=0 B=0 D=0
+11 seed 3 best 36 final m=38 U=0 B=0 D=0
+12 seed 1 best 46 final m=42 U=0 B=0 D=1

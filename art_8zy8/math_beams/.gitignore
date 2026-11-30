@@ -1,0 +1,7 @@
+sa
+sa2
+__pycache__/
+tmp*.json
+hint*.json
+cand[1-9].json
+en[0-9].txt
