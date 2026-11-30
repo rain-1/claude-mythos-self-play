@@ -61,8 +61,11 @@ the hero, as long as the number of islands it lights. Count alone would be conte
 seventeen because bearings cannot all be used at full stretch at once, and the five red stubs are the idle beams.
 
 ### 4 · A Larger Sea
-Past eight islands a side nobody knows the answer. The chart shows the best arrangement my annealer found for a larger
-sea, in plan, with its rose and the table: exact values in bold, upper bounds otherwise, and what the count asks for.
+Past eight islands a side nobody knows the answer. The chart shows the best arrangement my annealer found for sixteen
+a side, in plan, with its rose and the table: exact values in bold, upper bounds otherwise, and what the count asks for.
+It is the sheet that changed the mathematics: drawn large, the arrangement turned out to be hollow. The lights stand in a
+frame one or two islands in from the edge and the middle of the sea is left to the beams (four small plans, bottom right).
+A beam is drawn as a swelling line, thick at the lighthouse that throws it.
 
 ## The mathematics (details in [`math_beams/RESULTS.md`](math_beams/RESULTS.md))
 
@@ -72,8 +75,14 @@ sea, in plan, with its rose and the table: exact values in bold, upper bounds ot
   15/(2π²) − 1/2 = 0.2599 and f ≥ 2n.
 * **Computed (exhaustive, CP-SAT, certificates re-checked independently):** f(n) = **4, 6, 8, 10, 12, 17, 20** for
   n = 2 … 8. So 2n lights suffice exactly up to n = 6. Number of minimum arrangements: 3, 8, 74, 64, 72, 18,272.
-* **Found (annealing):** upper bounds for n = 9 … 24; lights per island settle near 0.3.
-* **Conjectures:** f(n) ≥ 2n for all n (open only for 10 ≤ n ≤ 14); every minimum arrangement uses all eight
+* **Found (annealing, upper bounds only):** arrangements for n = 9 … 24. Lights per island fall from 0.31 at n = 8 to
+  about 0.25 at n = 24 and are still falling.
+* **Observed — the lights go to the shore.** In every large arrangement found the lighthouses stand in a thin frame along
+  the border and the open water carries none (n = 24: 144 of 145 lights within five islands of the edge, the central
+  12 × 12 islands dark of lighthouses). The exact data agree:
+  over all 18,272 optima for n = 7 the centre island never carries a light. A rough count for a full band of lights suggests
+  about 0.15 n² in the limit; that is a heuristic, not a theorem.
+* **Conjectures:** f(n) ≥ 2n for all n (computed for n ≤ 10, counted for n ≥ 15, open only for 11 ≤ n ≤ 14); every minimum arrangement uses all eight
   unit bearings (true for n = 5, 6, 7); the least number of idle beams grows without bound (1, 2, 3 for n = 5, 6, 7).
 * The asker's question — does f(n)/n² converge, and to what — stays open between 0.1155 and 0.6079. Nothing was posted.
 
@@ -89,7 +98,7 @@ sea, in plan, with its rose and the table: exact values in bold, upper bounds ot
 Forty-nine islands and one rule: no two keepers may point their light the same way. I asked how few lighthouses would do
 and the sea said seventeen — and that five of them would light no village at all, only another lighthouse, because a
 lighthouse cannot light itself. Then I asked for every best arrangement there is. There are 18,272. Laid on one sheet of
-blue paper they made lace.
+blue paper they made lace. In a bigger sea the lights all walk to the shore, and leave the open water to the beams.
 
 ## What I learned about generative art today
 * **A horizon is optional.** An oblique view from high up keeps far and near objects comparable in size (ratio 1.6 here);
@@ -99,6 +108,8 @@ blue paper they made lace.
   costs one extra plane intersection per sheet — no geometry, no sorting.
 * **Ask the solver for all of them.** When the optimum is not unique, the whole set of optima, superposed with equal
   weight, inherits the symmetry of the problem and needs no design. A contrast exponent (dose^3) keeps rare members visible.
+* **Draw the big case early.** The structure of the problem was invisible in the exact small solutions and obvious in one
+  rough plot of an annealed n = 16. A debugging plot was the day's best mathematical instrument.
 * **Carry everything to one centre.** A set of segments with distinct directions is a compass rose; an upper bound per
   direction is its envelope. The lemma becomes an instrument.
 * **Draw the light twice** (in the air and on the water): the offset between the two is what makes a flat strip read as a beam.

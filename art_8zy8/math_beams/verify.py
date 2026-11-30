@@ -26,6 +26,6 @@ if __name__=="__main__":
     for fn in sys.argv[1:]:
         n=None
         if 'log' in fn: continue
-        if fn.endswith('.txt'): n=int(fn.split('_')[1])
+        if fn.endswith('.txt'): n=int(__import__('re').findall(r'_(\d+)',fn)[0])
         if 'log' in fn or (fn.endswith('.json') and 'beams' not in json.load(open(fn))): continue
         n,B=load(fn,n); print(fn,n,len(B),check(n,B,'_U' not in fn))

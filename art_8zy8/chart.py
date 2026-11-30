@@ -58,6 +58,18 @@ for a_,b_ in sorted(beams,key=lambda ab:-vg(*ab)[1]):
     else:
         di.polygon([(RX,RY),pl,tip,pr],fill=0); di.polygon([(RX,RY),pl,tip],fill=235); di.line([(RX,RY),pl,tip,pr,(RX,RY)],fill=255,width=lw(1.0))
 qd=3.2*s; di.ellipse([RX-qd,RY-qd,RX+qd,RY+qd],fill=255)
+# ---------------- where the lights stand: small plans, lighthouses only ----------------
+import os
+MDIR=os.path.dirname(sys.argv[4]) or '.'; SMALL=[]
+sq=int(118*s); gp=int(18*s); SX=CX0+CW+int(52*s); SY=CY0+CW+int(52*s)
+for i,k in enumerate((12,16,20,24)):
+    fn=f'{MDIR}/best_{k}.txt'
+    if not os.path.exists(fn): continue
+    Lk={tuple(map(int,l.split()))[:2] for l in open(fn) if l.strip()}
+    x0_=SX+i*(sq+gp); di.rectangle([x0_,SY,x0_+sq,SY+sq],outline=255,width=lw(1.1)); cc=sq/(k+1.0)
+    for (x,y) in Lk:
+        px,py=x0_+cc*(x+1),SY+sq-cc*(y+1); r=max(0.36*cc,1.6*s); di.ellipse([px-r,py-r,px+r,py+r],fill=255)
+    SMALL.append((k,len(Lk),(x0_+sq/2)/SS,(SY+sq)/SS))
 # ---------------- print ----------------
 paper=np.array([0.953,0.930,0.868],np.float32); indigo=np.array([0.105,0.125,0.270],np.float32); redc=np.array([0.80,0.19,0.15],np.float32)
 I=np.asarray(ink.resize((W,W),Image.LANCZOS),np.float32)/255; Rr=np.asarray(red.resize((W,W),Image.LANCZOS),np.float32)/255
@@ -81,12 +93,12 @@ rx=RX//SS; ry=RY//SS
 dr.text((rx,ry+int(292*S)),f'its rose: {m} beams, {tot} lightings',font=F('Italic',21),fill=pc,anchor='mt')
 dr.text((rx,ry+int(320*S)),f'{idle} beams light only a lighthouse',font=F('Italic',21),fill=rc,anchor='mt')
 # table
-tx=rx-int(262*S); ty=ry+int(384*S); rowh=int(31*S)
+tx=rx-int(262*S); ty=ry+int(384*S); rowh=int(28*S)
 cols=[0,int(84*S),int(214*S),int(356*S),int(520*S)]
 hd=['n','lights','per island','count asks','']
 for cx_,h in zip(cols,hd): dr.text((tx+cx_,ty),h,font=F('Italic',22),fill=pc)
 dr.line([tx,ty+int(30*S),tx+int(530*S),ty+int(30*S)],fill=pc,width=max(int(1.4*S),1))
-rows=sorted((int(k),v) for k,v in TAB.items())
+rows=sorted((int(k),v) for k,v in TAB.items() if int(k)<=14 or int(k) in (16,20,24))
 for i,(k,(mm,st,lb)) in enumerate(rows):
     y=ty+int(40*S)+i*rowh; ex=(st=='exact')
     dr.text((tx+cols[0],y),str(k),font=F('Regular',22),fill=pc)
@@ -94,6 +106,8 @@ for i,(k,(mm,st,lb)) in enumerate(rows):
     dr.text((tx+cols[2],y),f'{mm/k/k:.3f}',font=F('Regular',22),fill=pc)
     dr.text((tx+cols[3],y),f'≥ {lb}',font=F('Regular',22),fill=pc)
     if k==n: dr.text((tx+cols[4]-int(64*S),y),'← chart',font=F('Italic',20),fill=rc)
+for k,mk,sx_,sy_ in SMALL: dr.text((sx_,sy_+int(8*S)),f'n = {k}',font=F('Italic',19),fill=pc,anchor='mt')
+if SMALL: dr.text((SMALL[0][2]-int(52*S),SMALL[0][3]+int(36*S)),'where the lights stand',font=F('Italic',21),fill=pc)
 by=y0+cw+int(34*S)
 near=sum(1 for p in LH if min(p[0],p[1],n-1-p[0],n-1-p[1])<=2)
 L=['Up to eight islands a side the least number of lights is known (bold). Beyond that, these are the best',

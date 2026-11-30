@@ -1,0 +1,1 @@
+10 D INFEASIBLE None None countLB 15 1327.1

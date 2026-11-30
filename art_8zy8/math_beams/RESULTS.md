@@ -49,7 +49,30 @@ centre) = (6/π²) n² = 0.6079 n² asymptotically (`lb.py`: 32 for n = 7, where
 
 ## 3. Exact values (COMPUTED)
 
-TABLE_PLACEHOLDER
+| n | lights (bold = exact) | lights / n² | the count LB(n) | 2n |
+|---|---|---|---|---|
+| 2 | **4** | 1.000 | 4 | 4 |
+| 3 | **6** | 0.667 | 5 | 6 |
+| 4 | **8** | 0.500 | 6 | 8 |
+| 5 | **10** | 0.400 | 7 | 10 |
+| 6 | **12** | 0.333 | 8 | 12 |
+| 7 | **17** | 0.347 | 9 | 14 |
+| 8 | **20** | 0.312 | 11 | 16 |
+| 9 | ≤ 25 | 0.309 | 13 | 18 |
+| 10 | ≤ 30 | 0.300 | 15 | 20 |
+| 11 | ≤ 36 | 0.298 | 17 | 22 |
+| 12 | ≤ 42 | 0.292 | 22 | 24 |
+| 13 | ≤ 48 | 0.284 | 23 | 26 |
+| 14 | ≤ 54 | 0.276 | 27 | 28 |
+| 15 | ≤ 64 | 0.284 | 31 | 30 |
+| 16 | ≤ 67 | 0.262 | 32 | 32 |
+| 17 | ≤ 87 | 0.301 | 37 | 34 |
+| 18 | ≤ 87 | 0.269 | 43 | 36 |
+| 20 | ≤ 107 | 0.267 | 54 | 40 |
+| 24 | ≤ 145 | 0.252 | 76 | 48 |
+
+Bold: least number, proved by exhaustive search. '≤': best arrangement found (annealing or CP-SAT without proof).
+For n = 9 and 10 the lower bounds 18 and 20 are also COMPUTED (see Conjecture A).
 
 * f_D(n) = 2n for n = 2, …, 6, then 17 and 20. f_D(8) = 20 took 982 s to prove (CP-SAT, 2 workers).
 * Number of minimum arrangements (rotations and reflections counted separately; a reversed loop counts separately):
@@ -65,13 +88,15 @@ TABLE_PLACEHOLDER
 
 Simulated annealing on the permutation (`sa.cpp`; moves: insert a lighthouse into a beam, delete one, cross two beams,
 move one; penalties for dark islands, blocked beams and repeated bearings ramped up; it reproduces 17 at n = 7 and finds
-21 at n = 8 where the truth is 20, so the numbers for n ≥ 9 are upper bounds and probably one or two too high).
+21 at n = 8 where the truth is 20, so the numbers for n ≥ 9 are upper bounds, probably a few too high, and worse as n grows; n = 15 and 17 had single short runs).
 Lights per island are still falling at the largest n tried.
 
-**The lights go to the shore (OBSERVED).** In the arrangement found for n = 16 (71 lights), 70 lights stand at depth
-≤ 2 (depth = distance to the border; 13, 40, 17, 1 lights at depth 0, 1, 2, 3) and the central 10 × 10 islands carry one
-light; the open water is crossed by wall-to-wall beams. The bearings are used in order of reach: all 8 of step 1 (lighting
-12–15 of a possible 15), all 8 of step 2 (5–7 of 7), 14 of the 16 of step 3 (3–4 of 5), 11 of 16 of step 4, …
+**The lights go to the shore (OBSERVED).** In the arrangement found for n = 16 (67 lights) every light stands at depth
+≤ 3 (depth = distance to the border; 15, 33, 15, 4 lights at depth 0, 1, 2, 3), so the central 8 × 8 islands carry none;
+the open water is crossed by wall-to-wall beams. The bearings are used in order of reach: all 8 of step 1 (lighting
+12–15 of a possible 15), all 8 of step 2 (5–7 of 7), 13 of the 16 of step 3 (2–4 of 5), 12 of 16 of step 4, 9 of 32 of
+step 5, and 16 of the 67 beams are idle. At n = 24 (145 lights) 144 lights stand at depth ≤ 4 and one at depth 5: the
+central 12 × 12 islands carry none. The table further down has the other sizes.
 The exact data agree: over all 18,272 minimum arrangements for n = 7 a border island carries a light 38.5 % of the time,
 an island of the next ring 46.9 %, one of the nine central islands 3.2 %, the centre never; the n = 8 optimum found has
 all 20 lights at depth 0 or 1.
@@ -81,15 +106,27 @@ from band to band whose inner points all lie in the open water. The band lights 
 is the end of one beam). A bearing with long step a > 2t fits such a chord only when n − t is within t of a multiple of a
 (probability ≈ 2t/a), so the lightings available are about (48/π²) n · 2t (1 + ln(n/4t)); setting this to n² gives
 t ≈ 0.035 n; counting the beams as well (one per lighthouse) pushes this to t ≈ 0.04 n, about 0.15 n² lights. Floors and
-idle beams are ignored. So I expect the limit, if it exists, to be well below the 0.28 seen at n = 16.
+idle beams are ignored. So I expect the limit, if it exists, to be well below the 0.25 seen at n = 24.
 
-SA_PLACEHOLDER
+Lights by depth (distance to the border) in the best arrangements found:
+
+| n | lights | at depth 0, 1, 2, … |
+|---|---|---|
+| 12 | 42 | 10, 25, 5, 1, 1 |
+| 14 | 54 | 14, 31, 9 |
+| 16 | 67 | 15, 33, 15, 4 |
+| 18 | 87 | 12, 49, 21, 5 |
+| 20 | 107 | 14, 54, 28, 7, 2, 1, 1 |
+| 24 | 145 | 15, 69, 37, 17, 6, 1 |
+
+A model restricted to depth ≤ 1 (`cpband.py`) finds the same 42 at n = 12 as the unrestricted searches.
 
 ## 5. Conjectures and questions
 
 **Conjecture A.** f_D(n) ≥ 2n for every n ≥ 2, with equality exactly for n ≤ 6. *Status:* true for n ≤ 8 (exact values),
-for n = 9 (COMPUTED: 17 lights are infeasible, 665 s, so 18 ≤ f(9) ≤ 25) and for n ≥ 15 (there LB(n) ≥ 2n; checked to
-n = 3000 and true asymptotically), so it is open only for 10 ≤ n ≤ 14.
+for n = 9 and 10 (COMPUTED: 17 lights are infeasible at n = 9, 665 s, and 19 at n = 10, 1327 s; so 18 ≤ f(9) ≤ 25 and
+20 ≤ f(10) ≤ 30) and for n ≥ 15 (there LB(n) ≥ 2n; checked to n = 3000 and true asymptotically), so it is open only
+for 11 ≤ n ≤ 14.
 
 **Conjecture B.** Every minimum arrangement for n ≥ 5 uses all eight bearings of step 1. (True for n = 5, 6, 7.)
 
@@ -100,11 +137,19 @@ lighting the lighthouses themselves is a cost the count does not see.
 fraction of n (the share of lights deeper than εn tends to 0 for every fixed ε above some small threshold).
 
 **Question D (the asker's).** Does f_D(n)/n² converge? All I can say: 0.1155 ≤ liminf, limsup ≤ 0.6079, the annealed
-values fall from 0.31 (n = 8) to 0.28 (n = 16), and the band heuristic of §4 suggests something near 0.15. Why the count is not attained: it assumes that every bearing finds a wall-to-wall line
+values fall from 0.31 (n = 8) to 0.25 (n = 24), and the band heuristic of §4 suggests something near 0.15. Why the count is not attained: it assumes that every bearing finds a wall-to-wall line
 with no lighthouse on it and that no island is lit twice. Already the eight unit bearings cannot do this: (1,1) and
 (−1,−1) reach n − 1 islands only on the main diagonal, where they light the same islands. Measured at n = 7 over all
 18,272 minimum arrangements: the eight unit beams have total length 37…42 (the count allows 48) and light 35…40
 different islands.
+
+**A sketch toward Conjecture A (not checked line by line).** Call the column next to the left border the second line.
+An island of the second line without a lighthouse is lit either by a vertical beam in that column or by a beam whose
+other neighbour along the beam lies in the border column — and a border island inside a beam that does not run along the
+border is impossible, so that neighbour is an end of the beam, a border lighthouse. Each border lighthouse has two beam
+ends, hence 2·(lights on the left border) + (lights on the second line) ≥ n − (islands lit by vertical beams there).
+Adding the four sides, with all four axis beams spent on the border (otherwise a whole side is lighthouses), gives
+f(n) ≥ 2n − 4 or so; the missing 4 sit at the corners and their neighbours, which count for two sides at once.
 
 **An idea not carried out (two pencils).** The star through the centre wastes a factor 2 because its chords share no end
 points (two lights per chord). Chords through two different centres c_A, c_B can share end points: a zigzag

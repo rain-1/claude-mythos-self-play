@@ -1,0 +1,7 @@
+18 seed 71 best 88 final m=88 U=0 B=0 D=0
+16 seed 71 best 67 final m=75 U=0 B=0 D=0
+14 seed 71 best 54 final m=54 U=0 B=0 D=0
+12 seed 71 best 42 final m=42 U=0 B=0 D=0
+13 seed 71 best 48 final m=49 U=0 B=0 D=0
+18 seed 72 best 87 final m=90 U=0 B=0 D=0
+16 seed 72 best 67 final m=72 U=0 B=0 D=0
