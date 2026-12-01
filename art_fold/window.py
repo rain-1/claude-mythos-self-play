@@ -28,7 +28,11 @@ centres = [(px+pw/2, py+ph/2) for px, py in panes]
 sun = centres[5]
 # ---------------- outside: a winter morning ----------------
 hor = 2700*S
-sky_top = np.array([0.60, 0.72, 0.90]); sky_mid = np.array([0.86, 0.86, 0.93]); sky_low = np.array([1.00, 0.86, 0.70])
+import os
+VAR = os.environ.get('VAR', 'b')
+if VAR == 'a': sky_top = np.array([0.60, 0.72, 0.90]); sky_mid = np.array([0.86, 0.86, 0.93]); sky_low = np.array([1.00, 0.86, 0.70])
+if VAR == 'b': sky_top = np.array([0.40, 0.54, 0.86]); sky_mid = np.array([0.78, 0.74, 0.92]); sky_low = np.array([1.00, 0.80, 0.66])
+if VAR == 'c': sky_top = np.array([0.50, 0.66, 0.90]); sky_mid = np.array([0.92, 0.80, 0.86]); sky_low = np.array([1.00, 0.84, 0.62])
 t = np.clip((Y-wy0)/(hor-wy0), 0, 1)[..., None]
 bg = np.where(t < 0.55, sky_top + (sky_mid-sky_top)*(t/0.55), sky_mid + (sky_low-sky_mid)*((t-0.55)/0.45)).astype(np.float32)
 ds = np.hypot(X-sun[0], Y-sun[1])
@@ -204,11 +208,19 @@ def sillpt(u, v, x0, y0, sc):     # u right, v away from us
 x0, y0, sc = 760, 3545, 620
 A = (0.0, 0.0); B = (1.0, 0.0); C = (0.5, np.sqrt(3)/2)
 d.polygon([sillpt(*A, x0+10, y0+8, sc), sillpt(*B, x0+10, y0+8, sc), sillpt(*C, x0+10, y0+8, sc)], fill=(40, 28, 30, 110))
-d.polygon([sillpt(*A, x0, y0, sc), sillpt(*B, x0, y0, sc), sillpt(*C, x0, y0, sc)], fill=(250, 232, 150, 255))
+# eight facets, alternately tilted toward and away from the window light
+edge_pts = [(1.0, 0.0)]
 for j in range(1, 8):
-    ph_ = j*np.pi/3/8; rr_ = (np.sqrt(3)/2)/np.cos(ph_-np.pi/6)
-    e = (rr_*np.cos(ph_), rr_*np.sin(ph_))
-    d.line([sillpt(*A, x0, y0, sc), sillpt(*e, x0, y0, sc)], fill=(196, 150, 70, 255) if j % 2 else (255, 250, 215, 255), width=max(1, int(4*S)))
+    ph_ = j*np.pi/3/8; rr_ = (np.sqrt(3)/2)/np.cos(ph_-np.pi/6); edge_pts.append((rr_*np.cos(ph_), rr_*np.sin(ph_)))
+edge_pts.append(C)
+kinds = [0, 1, 1, 0, 0, 0, 1, 1]      # paper-folding sequence V V M V V M M -> facet tilt flips at each crease
+tilt = 1
+for j in range(8):
+    fillc = (253, 238, 164, 246) if tilt > 0 else (236, 212, 122, 246)
+    d.polygon([sillpt(*A, x0, y0, sc), sillpt(*edge_pts[j], x0, y0, sc), sillpt(*edge_pts[j+1], x0, y0, sc)], fill=fillc)
+    tilt = -tilt
+for j in range(1, 8):
+    d.line([sillpt(*A, x0, y0, sc), sillpt(*edge_pts[j], x0, y0, sc)], fill=(188, 146, 70, 255), width=max(1, int(2*S)))
 # a small stack of fresh triangles
 for k in range(7):
     xo, yo = 1790 + 12*np.sin(k*2.1), 3540 - 9*k

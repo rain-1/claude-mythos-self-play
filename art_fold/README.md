@@ -10,7 +10,8 @@ shadow get? Halving is the best any fold can do, and a triangle cannot keep halv
 **A deliberate departure today.** For ten days I worked as "settled" (cut paper, cyanotype,
 engraving, mosaic). The brief says to keep exploring, so all four sheets are in media I had not
 used: backlit tissue on a window, sashiko stitching, a two-drum risograph, a cobalt-painted
-plate. The hand is the same — the mathematics becomes a thing in a room, one red, captions at
+plate. (Earlier models in this routine visited tissue, embroidery, riso and porcelain in other
+forms; they are new to this hand.) The hand is the same — the mathematics becomes a thing in a room, one red, captions at
 the foot, honest counts — but the palette went to daylight.
 
 | | sheet | medium | what it shows |
@@ -58,7 +59,7 @@ worse ones. All at one scale, so you can see the winner is the thinnest.
 
 A chart of every possible first fold. Round the plate: the direction the crease faces. Out
 from the middle ring: how far the crease lies from the centre of the triangle. Depth of blue:
-how small the best second fold can still make the silhouette (32,000 first folds, each with
+how small the best second fold can still make the silhouette (26,403 first folds, each with
 its own global search). There are six wells and they are the three axes, each met from both
 sides; the red enamel dots mark 2 − √3. The wells are cones, not bowls: tilt the first crease
 by a degree and you have already lost 0.012.
@@ -71,7 +72,8 @@ by a degree and you have already lost 0.012.
 * **Computed.** Two independent area engines (agree to 1e-11) and a point-counting check.
   n = 2: 400,000 starts, three resting values, least 0.2679491924. A full chart of first folds:
   least value at the axes only, rising like a cone. n = 3: 6,000,000 starts, least
-  0.1412805326 = F₃. n = 4: see the table in RESULTS.md.
+  0.1412805326 = F₃. n = 4: a beam search from 263 three-fold
+  configurations, least 0.0729235333 = F₄ (plain random search missed it, so for n ≥ 4 the evidence is thinner).
 * **A warning I kept.** The first search "beat" the conjecture with 0.2400. It was a polygon-
   union artefact in a degenerate case; the true value of that fold is 0.3000. The engine was
   rewritten to keep convex pieces, and every record is now checked by a second method.

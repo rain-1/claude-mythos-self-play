@@ -75,7 +75,7 @@ a point-counting check that unfolds each sample point (`folds.py`).
   3/10: fold the half-triangle square to its hypotenuse, 2/5 of the way along (by hand:
   the derivative is 5c − 2). 1/3: two axes.
 * `landscape2.py`: for every first fold on a grid (direction every ⅓°, offset every 0.005;
-  32,000 lines up to symmetry) the best second fold by a global scan. The least value on
+  26,403 lines that meet the paper, up to symmetry) the best second fold by a global scan. The least value on
   the whole grid is 2 − √3, at the axis only. Next best grid value 0.27147.
 * `nearaxis.py`: near the axis the best achievable area rises like a cone, not a bowl:
   +0.666 per radian of tilt, +0.705 per unit of shift (side s = 1.5197), and at least
@@ -95,8 +95,13 @@ outside a small ball; (iii) the one-sided derivatives at the axis (the cone abov
 * Greedy check: from the two-fold optimum, the best single further fold (global scan) is
   the fan's next fold for n = 3, 4, 5, 6. From 3/10 and from 1/3 greedy play does worse
   (2ⁿ·area 1.68 and 1.56 at n = 6 against 1.198).
-* n = 4, 5: see the table at the end (`beam.py`: the 400 best three-fold configurations,
-  each extended by a global scan of the next fold and a joint polish of all creases).
+* n = 4 (`beam.py`): 263 good three-fold configurations, each extended by a global scan of the
+  fourth fold (three best continuations each) and a joint polish of all eight parameters:
+  753 results, least **0.0729235333 = F₄** to 1e-13, reached from several different seeds.
+  Plain random search in eight dimensions did NOT find it (best 0.0774), which is a caution:
+  for n ≥ 4 the evidence is beam search only.
+* n = 5: only the greedy check above (a beam run was started and had not reported when this
+  was written).
 
 ## 6. Conjecture
 
@@ -105,8 +110,7 @@ For every n ≥ 1,
     A_n = 2 / (1 + √3 cot(π / (3·2ⁿ))) ,
 
 attained only by the fan at a corner; hence lim 2ⁿ A_n = 2π/(3√3).
-n = 1 is clear; n = 2 is the MO question; n = 3 (and 4, 5 as far as the beam search goes)
-agree numerically.
+n = 1 is clear; n = 2 is the MO question; n = 3 and n = 4 agree numerically.
 
 In words: *the cheapest way to fold an equilateral triangle away is to roll it into a
 sector, and the price of not being a rectangle is the factor 2π/(3√3) ≈ 1.21.*
@@ -114,6 +118,22 @@ sector, and the price of not being a rectangle is the factor 2π/(3√3) ≈ 1.2
 It is special to this triangle: a right isosceles triangle halves exactly for ever (c = 1)
 while its corner fan gives π/2. What the general rule is — which first few folds a given
 polygon should spend to reach a shape that halves well — I do not know.
+
+## 7. Other paper (computed upper bounds, `polys2.py`, random + beam; area 1)
+
+| paper | 2A₁ | 4A₂ | 8A₃ | 16A₄ |
+|---|---|---|---|---|
+| square, right isosceles triangle | 1 | 1 | 1 | 1 |
+| regular hexagon | 1 | 1 | 1.07180 | 1.13024 |
+| regular pentagon | 1 | 1.10557 | 1.19479 | 1.23903 |
+| triangle 36–72–72 | 1 | 1.02509 | 1.04445 | 1.05679 |
+| triangle 30–60–90 | 1.07180 | 1.13024 | 1.16704 | 1.18917 |
+| **equilateral triangle** | 1 | 1.07180 | 1.13024 | 1.16678 |
+
+The hexagon folds to a quarter on two perpendicular axes and then repeats the triangle's
+numbers one step late; the half-triangle repeats them one step early. The pentagon's
+4A₂ = 2(5 − √5)/5. A first random-only run missed the fan for the 30–60–90 triangle at
+n = 3 (0.1786 against 0.1459) — random search alone is not to be trusted here either.
 
 ## Files
 `folds.py` (reference engine + point-count check), `fastfold.py` (numba), `search2.py`,

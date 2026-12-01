@@ -4,7 +4,7 @@ Theta = angle the triangle subtends at O (2 pi inside), Rmin = dist(O, T), Rmax 
 import numpy as np
 from folds import tri
 import folds
-area = folds.area   # shapely union: safe when many pieces overlap without containing each other
+area = lambda p: folds.grid_area(p, N=2400)   # point counting by unfolding: safe for any number of overlapping pieces
 T = tri()
 def c_of(O):
     v = T - O; ang = np.arctan2(v[:, 1], v[:, 0]); R = np.hypot(v[:, 0], v[:, 1])
@@ -19,7 +19,7 @@ def c_of(O):
         a, b = T[i], T[(i+1) % 3]; t = np.clip(np.dot(O-a, b-a)/np.dot(b-a, b-a), 0, 1); dmin = min(dmin, np.hypot(*(O-a-t*(b-a))))
     if min(cr) > -1e-12: dmin = 0
     return 0.5*th*(R.max()**2 - dmin**2)
-xs = np.linspace(-3, 3, 601)
+xs = np.linspace(-3, 3, 301)
 C = np.array([[c_of(np.array([x, y])) for x in xs] for y in xs])
 i, j = np.unravel_index(np.argmin(C), C.shape)
 print('grid min', C.min(), 'at', xs[j], xs[i], ' vertices', T.tolist(), ' 2pi/(3sqrt3)=', 2*np.pi/3/np.sqrt(3))
@@ -40,4 +40,4 @@ def fan_through(O, n):
         p += [th, d]; hi = mid
     return area(p)
 for O in (T[2]+np.array([0, 0.5]), T[2]+np.array([0.3, 0.4])):
-    print('O', O, 'formula', c_of(O), 'folding 2^n A_n:', [round(fan_through(O, n)*2**n, 5) for n in (2, 4, 6, 8)])
+    print('O', O, 'formula', c_of(O), 'folding 2^n A_n:', [round(fan_through(O, n)*2**n, 4) for n in (2, 4, 6, 8)])
