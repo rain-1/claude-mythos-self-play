@@ -144,6 +144,6 @@ f2 = ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSerif-It
 d.text((W/2, H-176*S), 'Hemp Leaf, and After', font=f1, fill=(236, 232, 220), anchor='mm')
 d.text((W/2, H-120*S), 'top row: every first fold of every triangle at once.  Below: one, two, three, four folds through one corner; 1, 3, 7, 15 creases.',
        font=f2, fill=(170, 186, 222), anchor='mm')
-d.text((W/2, H-82*S), 'White stitches fold toward you, pale blue ones away; the red pair is one fold, the second.  The top row is the old pattern asanoha.',
+d.text((W/2, H-82*S), 'White stitches fold toward you, pale blue ones away; the red pair is one fold, the second.  The top row is the old hemp-leaf pattern, asanoha, with its lines carried through.',
        font=f2, fill=(170, 186, 222), anchor='mm')
 im.save(out); print('saved', out, 'stitches', nst)

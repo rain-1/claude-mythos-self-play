@@ -1,0 +1,164 @@
+{
+ "title": "NOWHERE TO NUDGE",
+ "subtitle": "every way found of folding the triangle twice, or three times, that no small change of the creases improves",
+ "scale": 265,
+ "rows": [
+  {
+   "title": "THE SHEET, AREA 1   \u00b7   ONE FOLD: an axis, and nothing else",
+   "height": 520,
+   "xs": [
+    640,
+    1410
+   ],
+   "items": [
+    {
+     "params": null,
+     "label": "1",
+     "sub": "unfolded"
+    },
+    {
+     "params": [
+      0.0,
+      0.0
+     ],
+     "label": "0.50000",
+     "sub": "= 1/2",
+     "champ": true
+    }
+   ]
+  },
+  {
+   "title": "TWO FOLDS: the three places the search came to rest (291, 290 and 19 times from the best 600 of 400,000 starts)",
+   "height": 400,
+   "items": [
+    {
+     "params": [
+      2.0943951023931953,
+      -3.7667241720980286e-14,
+      4.974188368183841,
+      0.22708334621115667
+     ],
+     "label": "0.26795",
+     "sub": "= 2 \u2212 \u221a3, the conjectured least",
+     "champ": true
+    },
+    {
+     "params": [
+      1.0471975511965979,
+      -6.324340328291704e-14,
+      -1.0116808738752056e-16,
+      -0.15196713846378318
+     ],
+     "label": "0.30000",
+     "sub": "= 3/10",
+     "champ": false
+    },
+    {
+     "params": [
+      2.094395102393193,
+      -3.3085671934625637e-14,
+      4.188790204786408,
+      6.891214319644487e-14
+     ],
+     "label": "0.33333",
+     "sub": "= 1/3",
+     "champ": false
+    }
+   ]
+  },
+  {
+   "title": "THREE FOLDS: the six resting places below 0.18",
+   "height": 350,
+   "items": [
+    {
+     "params": [
+      2.0943951023932037,
+      -3.0600266535824474e-14,
+      4.974188368183844,
+      0.22708334621117204,
+      1.9634954084936194,
+      -0.11452141972705907
+     ],
+     "label": "0.14128",
+     "sub": "= sin 7.5\u00b0 / sin 112.5\u00b0",
+     "champ": true
+    },
+    {
+     "params": [
+      3.1415926535897585,
+      5.102420574202232e-15,
+      1.0471975511966116,
+      -7.547457181078388e-14,
+      3.1415926535898357,
+      -1.0034963469601132e-13
+     ],
+     "label": "0.16667",
+     "sub": "= 1/6",
+     "champ": false
+    },
+    {
+     "params": [
+      4.188790204786397,
+      -5.528726779189804e-14,
+      2.072046498683699,
+      0.20718945614976808,
+      2.8686189639358908,
+      -0.16555682977851394
+     ],
+     "label": "0.16982",
+     "sub": "",
+     "champ": false
+    }
+   ]
+  },
+  {
+   "title": "",
+   "height": 320,
+   "items": [
+    {
+     "params": [
+      -5.171521988362862e-14,
+      -4.772576747218557e-14,
+      2.879793265790461,
+      0.2270833462111726,
+      1.570796326794344,
+      -0.08604369508014578
+     ],
+     "label": "0.16987",
+     "sub": "",
+     "champ": false
+    },
+    {
+     "params": [
+      1.0471975511965979,
+      -6.59536877883661e-14,
+      6.283185307179587,
+      -0.08114766563431958,
+      4.188790204786378,
+      0.3319667811089451
+     ],
+     "label": "0.17476",
+     "sub": "",
+     "champ": false
+    },
+    {
+     "params": [
+      1.0471975511965796,
+      -8.587643130187656e-14,
+      6.28318530717957,
+      -0.08977624385335922,
+      2.879793265790635,
+      0.27355494962517224
+     ],
+     "label": "0.17722",
+     "sub": "",
+     "champ": false
+    }
+   ]
+  }
+ ],
+ "foot": [
+  "Yellow is laid once for every layer of paper; red joins it from the third layer on.  One scale throughout.",
+  "Computed, not proved: nothing smaller than the first specimen of each row turned up in 6.4 million random starts."
+ ]
+}

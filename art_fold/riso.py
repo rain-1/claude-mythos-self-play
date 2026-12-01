@@ -30,7 +30,8 @@ def addpoly(plate, P, val):
     x0, y0 = np.floor(P.min(0)).astype(int)-2; x1, y1 = np.ceil(P.max(0)).astype(int)+2
     m = Image.new('L', (x1-x0, y1-y0), 0); ImageDraw.Draw(m).polygon([tuple(q) for q in (P-[x0, y0])], fill=255)
     a = np.asarray(m, np.float32)/255
-    plate[y0:y1, x0:x1] += a*val
+    X0, Y0 = max(x0, 0), max(y0, 0); X1, Y1 = min(x1, plate.shape[1]), min(y1, plate.shape[0])
+    plate[Y0:Y1, X0:X1] += a[Y0-y0:Y1-y0, X0-x0:X1-x0]*val
 f_num = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-SemiBold.otf', int(30*S*SS))
 f_sm = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Regular.otf', int(21*S*SS))
 f_t = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf', int(64*S*SS))
@@ -41,12 +42,13 @@ champs = []
 for row in spec['rows']:
     k = len(row['items']); rowh = row['height']*S*SS
     xs = [(W*SS)*(i+0.5)/k for i in range(k)] if 'xs' not in row else [x*S*SS for x in row['xs']]
-    kd.text((70*S*SS, y+12*S*SS), row['title'], font=f_sm, fill=255, anchor='lm')
-    kd.line([70*S*SS, y+34*S*SS, (W-70*S)*SS, y+34*S*SS], fill=255, width=int(2*S*SS))
+    if row['title']:
+        kd.text((70*S*SS, y+12*S*SS), row['title'], font=f_sm, fill=255, anchor='lm')
+        kd.line([70*S*SS, y+34*S*SS, (W-70*S)*SS, y+34*S*SS], fill=255, width=int(2*S*SS))
     for it, cx in zip(row['items'], xs):
         pieces = folds.run(it['params'])[-1] if it['params'] is not None else [folds.tri()]
         Q, ext, ar = normalise(pieces)
-        cy = y + 60*S*SS + (rowh-150*S*SS)/2
+        cy = y + rowh - 112*S*SS - ext[1]/2*scale
         for p in Q:
             P = p*np.array([1, -1])*scale + [cx, cy]
             addpoly(ylw, P, 1.0)
@@ -63,13 +65,20 @@ for row in spec['rows']:
         kd.text((cx, y+rowh-62*S*SS), it['label'], font=f_num, fill=255, anchor='mm')
         if it.get('sub'): kd.text((cx, y+rowh-26*S*SS), it['sub'], font=f_sm, fill=255, anchor='mm')
     y += rowh
+# colour key: one square per number of layers
+for kk in range(1, 9):
+    x0 = (1560+kk*46)*S*SS; y0 = 150*S*SS; q = 40*S*SS
+    ylw[int(y0):int(y0+q), int(x0):int(x0+q)] += kk
+    kd.rectangle([x0, y0, x0+q, y0+q], outline=255, width=int(1.5*S*SS))
+    kd.text((x0+q/2, y0+q+18*S*SS), str(kk), font=f_sm, fill=255, anchor='mm')
+kd.text((1606*S*SS, 128*S*SS), 'layers of paper', font=f_sm, fill=255, anchor='lm')
 # title block
 kd.text((70*S*SS, 110*S*SS), spec['title'], font=f_t, fill=255, anchor='lm')
 kd.text((70*S*SS, 182*S*SS), spec['subtitle'], font=f_it, fill=255, anchor='lm')
 for i, line in enumerate(spec['foot']):
     kd.text((70*S*SS, (H-110*S+i*38*S)*SS), line, font=f_it, fill=255, anchor='lm')
 # registration marks
-for (mx, my) in ((W-90*S, 110*S), (W-90*S, H-80*S)):
+for (mx, my) in ((W-70*S, 70*S), (W-70*S, H-70*S), (70*S, H-190*S)):
     kd.ellipse([(mx-16*S)*SS, (my-16*S)*SS, (mx+16*S)*SS, (my+16*S)*SS], outline=255, width=int(2*S*SS))
     kd.line([(mx-26*S)*SS, my*SS, (mx+26*S)*SS, my*SS], fill=255, width=int(2*S*SS)); kd.line([mx*SS, (my-26*S)*SS, mx*SS, (my+26*S)*SS], fill=255, width=int(2*S*SS))
 keyp = np.asarray(key, np.float32)/255
