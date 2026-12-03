@@ -1,0 +1,17 @@
+fail N=364 K=64 mode=R d=0 best=2
+fail N=364 K=64 mode=R d=0 best=2
+fail N=364 K=64 mode=R d=0 best=2
+fail N=364 K=64 mode=R d=0 best=2
+fail N=364 K=64 mode=R d=0 best=2
+fail N=364 K=64 mode=R d=0 best=2
+fail N=364 K=64 mode=R d=0 best=2
+fail N=364 K=64 mode=R d=0 best=2
+fail N=364 K=64 mode=R d=0 best=2
+fail N=364 K=64 mode=R d=0 best=2
+fail N=364 K=64 mode=R d=0 best=2
+fail N=364 K=64 mode=R d=0 best=2
+fail N=364 K=64 mode=R d=0 best=2
+fail N=364 K=64 mode=R d=0 best=2
+fail N=364 K=64 mode=R d=0 best=2
+fail N=364 K=64 mode=R d=0 best=2
+fail N=364 K=64 mode=R d=0 best=2

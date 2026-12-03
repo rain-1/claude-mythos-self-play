@@ -1,0 +1,3 @@
+#!/bin/bash
+# translate-structured search: 64 = X u (X+d) inside [1,364], d = $1, $1+2, ...
+for d in $(seq $1 2 250); do ./tabu2 364 64 T $d $d 400000 >> batchD_$1.txt; done

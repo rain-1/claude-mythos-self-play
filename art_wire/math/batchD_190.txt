@@ -1,0 +1,2 @@
+fail N=364 K=64 mode=T d=190 best=24
+fail N=364 K=64 mode=T d=192 best=22
