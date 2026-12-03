@@ -51,8 +51,8 @@ The same works from any 2^k-set shorter than (3^k+1)/2; 128 is the smallest powe
 
 ## 5. Sixty-four
 Is m(64) = 365? Equivalently: does the greedy sequence have a twelfth record?
-Three searches for 64 integers in [1, 364] (`tabu.c` free; `tabu2.c` mirror-symmetric, and X ∪ (X+d))
-all stall at 2 progressions. This says little: the same searches cannot rediscover Theobald's 61 in
+Searches for 64 integers in [1, 364] (`tabu.c` free, also seeded from Theobald's set; `tabu2.c`
+mirror-symmetric) all stall at 2 progressions; the X ∪ (X+d) mode, cut short, got no closer than 22. This says little: the same searches cannot rediscover Theobald's 61 in
 [1, 332] either. Theobald's 63-set is X ∪ (X + 202) minus one point with |X| = 32 in [1, 148];
 for that X the first shift that needs no deletion is d = 269 (span 417).
 **Guess:** m(64) ≤ 364 (the records for 60–63 advance by about 9 per bird, which would put 64 near 359),
