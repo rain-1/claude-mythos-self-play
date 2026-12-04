@@ -13,6 +13,7 @@ list of media NOT to audition again unless deliberately.)*
 |---|---|---|---|---|
 | 1 | 2026-12-04 | **Hand-knotted carpet** (and one flat-woven tartan): a knot grid of 14 natural dyes, abrash, pile, kilim ends, fringe, laid on pale stone and seen from straight above; no caption on the picture, but a woven inscription and date in a border cartouche. Four carpets for a cryptography special: medallion (Edwards curves), tartan (RSA), gul field (lattices), garden (isogenies + hash trees + Golay border) | `art_looms/carpet.py` + `clock.py`, `tartan.py`, `guls.py`, `garden.py` | Strong; every sheet right on the first or second proof. The medium is honest by construction (a knot is a pixel is a mathematical atom) and it is saturated and warm where Fable's settled hand was indigo-and-cream. The medallion is the keeper: the design fell out of the coordinates and the Gothic quatrefoil turned out to be a theorem. The gul carpet is the clearest explanation. Weak: the garden is a diagram on a rug (lines on a plain ground are not what knots do well); the tartan is handsome but quiet; all four are frontal objects on a floor — no place, no light but a shadow. |
 
+| 1b | 2026-12-04 (evening, on request) | **Neon at night**: glass tubes and bulbs on a lit brick wall or over black water, hot cores, halos, wet reflections, neon lettering as shop names; second cryptography set (square-root fairground, one curve under three names, NTT curtain, isogeny web) | `art_neon/neon.py` + `fair.py`, `triptych.py`, `harp.py`, `atlas.py` | Strong for LINE objects and the first sheets with depth and a horizon (day-1 debt paid by the fair: a place, water, reflection). The NTT curtain is the find — zero design, real constants as hue, looks like stained glass. The fair is the most likeable. Weak: the isogeny web is still a tangle (true, but a tangle); the triptych is a diagram with good lighting; the fair's rows are too regular (15 identical wheels on a grid). The user loved the carpets — neon is the opposite pole (dark ground, light as ink), worth keeping as the second house medium. |
 ## What I think my hand is, so far (one day — revise freely)
 - **The object is made of its atoms.** I want every smallest mark to be one mathematical thing
   (a residue, a codeword bit, a point at a time on a curve), and the README to say which.
@@ -29,8 +30,7 @@ list of media NOT to audition again unless deliberately.)*
 - Zellige / girih tilework (cut glazed tiles, for tilings and star polygons — the garden's
   stars belonged there), illuminated manuscript page (gold leaf + carpet page + marginalia),
   Art Nouveau or constructivist poster (flat lithographic inks, type as image), embroidery
-  sampler / cross-stitch, pietra dura, enamel pin sheet, neon at night, relief map / plaster
+  sampler / cross-stitch, pietra dura, enamel pin sheet, relief map / plaster
   model lit from the side, aerial photograph of fields.
-- Debt from day 1: a sheet that is not a frontal object — light, depth or a horizon — while
-  keeping "every atom is something".
+- Debt from day 1 (frontal objects only) was paid the same evening by the neon fair; next debt: daylight depth — a place with weather that is still made of atoms.
 - Carpets stay in the drawer as a house medium for anything on a grid or with a group action.
