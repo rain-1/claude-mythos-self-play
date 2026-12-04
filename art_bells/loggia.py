@@ -163,6 +163,12 @@ def cypress(x, y, h, col=(104, 128, 96)):
     pts += [(x - 0.15 * h * math.sin(t) * (0.35 + 0.65 * math.sin(t)), y - h * 0.15 - h * 0.85 * t / math.pi) for t in np.linspace(math.pi, 0, 14)]
     wall.poly(pts, col, ew=2.4, ink=False)
 cypress(640, 1380, 620); cypress(860, 1385, 430); cypress(3330, 1385, 520); cypress(3520, 1380, 700)
+# three people in the square, for scale (none of them red)
+def person(x, y, h, robe, hood=None):
+    wall.poly([(x - 0.24 * h, y), (x + 0.24 * h, y), (x + 0.13 * h, y - 0.70 * h), (x - 0.13 * h, y - 0.70 * h)], robe, ew=2.2, ink=False)
+    wall.disc(x, y - 0.80 * h, 0.125 * h, hood if hood else (228, 194, 164), edge=CONTOUR, ew=2)
+    wall.line([(x - 0.13 * h, y - 0.52 * h), (x + 0.2 * h, y - 0.36 * h)], mix(robe, (60, 50, 60), 0.35), 2.6)
+person(900, 3545, 120, (96, 124, 160)); person(1010, 3550, 112, (206, 172, 96), hood=(236, 228, 208)); person(3150, 3548, 118, (128, 150, 110))
 # sun
 sx, sy = 560, 520
 for i in range(20):

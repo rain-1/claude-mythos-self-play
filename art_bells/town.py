@@ -166,6 +166,11 @@ def house(p, x, y, s, b):
     # side face, front face
     wall.poly([(x + w, y), (x + w + sdx, y + sdy), (x + w + sdx, y - h + sdy), (x + w, y - h)], side)
     wall.poly([(x, y), (x + w, y), (x + w, y - h), (x, y - h)], col)
+    hc = mix(side, (90, 70, 84), 0.30)
+    for yy in np.arange(y - h + 9, y - 3, 10.0):          # verdaccio hatching along the receding courses
+        wall.line([(x + w + 3, yy), (x + w + sdx - 3, yy + sdy)], hc, 1.5)
+    for i in range(3):                                      # a soft core shadow at the turning edge
+        wall.line([(x + w - 5 - 6 * i, y - h + 4), (x + w - 5 - 6 * i, y - 4)], mix(col, (120, 96, 110), 0.20 - 0.05 * i), 2.2)
     wall.poly([(x + 3, y - 3), (x + w * 0.16, y - 3), (x + w * 0.16, y - h + 3), (x + 3, y - h + 3)], lit, edge=None)
     top = y - h
     if not tower:      # shadow under the eaves, and a darker foot
@@ -337,6 +342,16 @@ wall.arch(gx, gy - 60, 34, 54, (226, 176, 150), ew=2)
 # road from the gate
 road = [(gx - 60, gy + 152), (gx + 60, gy + 152), (gx + 150, CAP - 60), (gx + 300, CAP), (gx + 40, CAP), (gx - 30, CAP - 70)]
 wall.poly(road, (230, 212, 176), ew=2.2)
+# a few townspeople on the road and under the wall (decoration, none of them red)
+def person(x, y, h, robe, hood=None):
+    wall.poly([(x - 0.24 * h, y), (x + 0.24 * h, y), (x + 0.13 * h, y - 0.70 * h), (x - 0.13 * h, y - 0.70 * h)], robe, ew=1.8, ink=False)
+    wall.disc(x, y - 0.80 * h, 0.125 * h, hood if hood else (228, 194, 164), edge=CONTOUR, ew=1.5)
+    wall.line([(x - 0.13 * h, y - 0.52 * h), (x + 0.2 * h, y - 0.36 * h)], mix(robe, (60, 50, 60), 0.35), 2.0)
+pr = np.random.default_rng(77)
+ROBES = [(96, 124, 160), (206, 172, 96), (128, 150, 110), (150, 110, 90), (236, 228, 208), (170, 150, 176)]
+for (px_, py_) in [(gx + 20, gy + 200), (gx + 95, gy + 262), (gx + 60, gy + 250), (gx + 190, CAP - 22), (gx - 330, gy + 196), (gx - 395, gy + 200),
+                   (gx + 520, gy + 198), (gx - 900, gy + 206), (gx + 1010, gy + 204), (gx + 1070, gy + 206), (gx - 1500, gy + 204)]:
+    person(px_, py_, pr.uniform(54, 66), ROBES[pr.integers(len(ROBES))], hood=None if pr.random() < 0.6 else (236, 228, 208))
 # ---------------------------------------------------------------- bunting (strays) and red cords (pseudoprimes)
 def sagline(a, b, sag, n=40):
     (x0, y0), (x1, y1) = a, b
