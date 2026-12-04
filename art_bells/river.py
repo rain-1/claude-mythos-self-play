@@ -224,6 +224,6 @@ wall.text(2048, CAP + 88, title, 60, INK, font=SERIF, spacing=0.08)
 for li, tx in enumerate(lines):
     wall.text(2048, CAP + 178 + 70 * li, tx, 50, INK, font=SERIF_I)
 cosmati_band(wall, 40, 40, 4056, 4056, 110, ((186, 70, 54), (86, 118, 160), GOLD, (84, 52, 44)))
-arr = wall.age(losses=3, cracks=6, seed=31, loss_seeds=[(0.06, 0.09, 0.035), (0.60, 0.115, 0.024), (0.03, 0.70, 0.018)])
+arr = wall.age(losses=3, cracks=6, seed=31, loss_seeds=[(0.06, 0.09, 0.035), (0.60, 0.115, 0.024), (0.972, 0.958, 0.02)])
 Image.fromarray(arr).save(out)
 print("saved", out)

@@ -34,31 +34,31 @@ very least, that **no two-factor pseudoprime pq has both factors in one block.**
 needs d(q) ≤ (largest − smallest prime of the block) ≈ √(2 q ln q): only primes with an unusually
 short order take part at all.
 
-## 2. Computation: true for every block up to 75,819
+## 2. Computation: true for every block up to 147,418
 
-`orders.py` computes ord_p(2) for **every prime below 2³⁶ = 68,719,476,736** (2,874,398,515 primes;
-a segmented sieve that carries the factorisation of p − 1) and keeps the 2,093,620 primes with
+`orders.py` computes ord_p(2) for **every prime below 2³⁸ = 274,877,906,944** (10,866,266,172 primes;
+a segmented sieve that carries the factorisation of p − 1) and keeps the 4,067,754 primes with
 d(p) ≤ 12·√(2 p ln p). `boundaries.py` finds the first prime of each block; `analysis.py` lists every
 stray of every complete block and looks for cycles.
 
-* complete blocks: **b = 1 … 75,819** (the asker's n < 4001 is b ≤ 3,999; this is 19 times as far in
-  block number and about 480 times as far in primes);
-* strays: 122,930 in all; 51,617 blocks (68 %) have none; the mean per block creeps from 0.5 to 1.7,
-  with a heavy tail (one block has 1,429: a single column whose prime has a tiny order);
-* blocks containing a path of two arrows: **13**. Longest path: 2 arrows. **Directed cycles: none.**
+* complete blocks: **b = 1 … 147,418** (the asker's n < 4001 is b ≤ 3,999; this is 37 times as far in
+  block number and about 1,900 times as far in primes);
+* strays: 247,393 in all; 101,821 blocks (69 %) have none; the mean per block creeps from 0.5 to 1.8,
+  with a heavy tail (one block has 2,677: a single column whose prime has a tiny order);
+* blocks containing a path of two arrows: **16**. Longest path: 2 arrows. **Directed cycles: none.**
 
-> **Proposition.** det M = 1 for every block b with 2 ≤ b ≤ 75,819, i.e. for all blocks made of primes
-> below 6.87·10¹⁰. In fact the stray graph of each of these blocks is acyclic.
+> **Proposition.** det M = 1 for every block b with 2 ≤ b ≤ 147,418, i.e. for all blocks made of primes
+> below 2.74·10¹¹. In fact the stray graph of each of these blocks is acyclic.
 
 Checks: orders verified against the definition on random samples and on a brute-force stretch above
 2³⁵; block spans never exceed 1.84·√(2p ln p), so the threshold 12 loses nothing; `verify.py`
 recomputes det M for b ≤ 150 from the definition with exact Bareiss elimination.
 
-## 3. But the conjecture has been lucky nine times
+## 3. But the conjecture has been lucky eleven times
 
 For a pseudoprime pair q < p let ρ = (number of primes from q to p) / (length of q's block). If ρ < 1
-the pair is short enough to lie inside one block. Below 2³⁶ there are exactly **nine** such pairs
-(`final.py`; all nine re-verified with `pow`):
+the pair is short enough to lie inside one block. Below 2³⁸ there are exactly **eleven** such pairs
+(`final.py`; all eleven re-verified with `pow`):
 
 | pq | q × p | ord_q(2), ord_p(2) | blocks | ρ |
 |---|---|---|---|---|
@@ -71,10 +71,13 @@ the pair is short enough to lie inside one block. Below 2³⁶ there are exactly
 | 339,455,847,691,976,801 | 582,551,201 × 582,705,601 | 15440, 77200 | 7,804 → 7,805 | 0.980 |
 | 1,572,360,772,690,232,221 | 1,253,821,801 × 1,254,054,421 | 23262, 232620 | 11,226 → 11,227 | 0.986 |
 | 122,448,537,914,657,745,337 | 11,065,403,857 × 11,065,889,641 | 6747, 2076 | 31,660 → 31,661 | 0.663 |
+| 9,508,017,961,633,359,640,517 | 97,508,355,473 × 97,509,776,629 | 1421156, 1421156 | 89,661 → 89,662 | 0.628 |
+| 65,819,880,876,515,495,609,657 | 256,552,231,241 × 256,555,480,177 | 406117, 1624468 | 142,615 → 142,616 | 0.865 |
 
-**All nine straddle a block boundary.** If the boundary fell at a random place, a pair of relative
-length ρ would straddle it with probability ρ; the product of the nine ρ is **0.075**. The expected
-number of failures so far was Σ(1 − ρ) = 2.14, and none happened.
+**All eleven straddle a block boundary.** If the boundary fell at a random place, a pair of relative
+length ρ would straddle it with probability ρ; the product of the eleven ρ is **0.041**. The expected
+number of failures so far was Σ(1 − ρ) = 2.65, and none happened. (The tenth pair is two primitive
+prime factors of 2^1421156 − 1 that differ by exactly 1,421,156.)
 
 That the truth so far is a matter of where the cuts fall is easy to demonstrate:
 
@@ -85,7 +88,8 @@ That the truth so far is a matter of where the cuts fall is easy to demonstrate:
   **det M = 0** (recomputed from the definition). The same block appears if one drops the prime 2
   and keeps lengths 2, 3, 4, ….
 * Drop the first s primes and then cut blocks of 2, 3, 4, …: among s = 0, …, 399 only **35** offsets
-  have no pseudoprime pair inside a block up to 2³⁶ (8.75 %, in line with the 7.5 % above).
+  have no pseudoprime pair inside a block up to 2³⁸ (8.75 %; the small offsets feel only the early
+  pairs).
   s = 0, the question's own, is one of them. (With block lengths c+1, c+2, … only c = 1, 2, 3, 5
   survive among c < 400, but that census is nearly trivial: a first block of 8 or more primes
   already swallows 11 and 31.)
@@ -98,7 +102,7 @@ pseudoprimes). `orders_base.py` + `bases.py` repeat the whole computation for al
 
 | a | first block with det M = 0 | the pair in it | all failing blocks ≤ 20,161 | pairs with ρ < 1 | of them inside a block | Σ(1 − ρ) |
 |---|---|---|---|---|---|---|
-| 2 | **none (≤ 75,819)** | | | 9 | 0 | 2.14 |
+| 2 | **none (≤ 147,418)** | | | 11 | 0 | 2.65 |
 | 3 | **3,877** | 132,622,057 × 132,668,299 | 3,877 | 5 | 1 | 1.18 |
 | 4 | **4** | 29 × 43 | 4, 7, 46, 247, 294 | 23 | 6 | 6.68 |
 | 5 | **149** | 118,801 × 119,701 | 149 | 4 | 1 | 1.26 |
@@ -124,11 +128,17 @@ Over the eleven bases 3 … 13 the near-miss count Σ(1 − ρ) predicts **31.5*
 there are **27** (in 26 failing blocks). The bases are not independent (a pair for base a is a pair
 for a², a³; base 9 repeats base 3's block 3,877).
 
-**Base 8 survives too**, up to block 20,161. It inherits base 2's eight near misses below 2³² and
-adds seven of its own (among them 241 and 257, two primes apart, with the cut falling between
-them); all fifteen straddle. Taking e^(−Σ(1−ρ)) as each base's chance of surviving this far, the
-expected number of survivors among the twelve bases 2 … 13 is 1.4. There are two. Nothing here
-asks for an explanation beyond chance.
+**Base 8 survives too.** Orders for base 2^k come free from the base-2 run (ord_p(2^k) =
+ord_p(2)/gcd(ord_p(2), k); `powers.py`), so bases 4, 8, 16, 32 are known up to block 147,419:
+base 4 has 7 pairs inside a block (blocks 4, 4, 7, 46, 247, 294, 62,364), base 16 has 9, base 32
+has 6, and **base 8 has 18 near misses and none inside a block**. Base 8 inherits base 2's eleven
+and adds seven of its own (among them 241 and 257, two primes apart, with the cut between them).
+
+Taking e^(−Σ(1−ρ)) as each base's chance of surviving as far as it was checked, the expected number
+of survivors among the twelve bases 2 … 13 was about 1.4, and there are two, so the tally as a
+whole is what chance predicts. Still, bases 2 and 8 together needed eleven straddles (chance 0.04)
+and seven more (chance 0.06). I do not see a mechanism (base 32, also an odd power of 2, fails six
+times), but this is the one place I would look first for structure.
 
 ## 5. Heuristic: how many close pairs should there be?
 
@@ -141,24 +151,24 @@ lies in block b,
 
 Both features are visible in the data (`stats.py`):
 
-* per octave of b the number of pairs with ρ < 10 is 46, 65, 57, 64, 53, 69, 42, 48, 36, 31, 32, 28
-  for b from 16 to 65,535: roughly ∝ 1/ln b, i.e. constant (≈ 411) per unit of ln ln b;
-* by ⌊ρ⌋ = 0, 1, …, 8 the counts are 9, 16, 37, 49, 64, 70, 89, 99, 112: proportional to
+* per octave of b the number of pairs with ρ < 10 is 46, 65, 57, 64, 53, 69, 42, 48, 36, 31, 32, 28, 34
+  for b from 16 to 131,071: roughly ∝ 1/ln b, i.e. constant (≈ 419) per unit of ln ln b;
+* by ⌊ρ⌋ = 0, 1, …, 8 the counts are 11, 16, 38, 49, 69, 72, 99, 104, 116: roughly proportional to
   1, 3, 5, …, 17, the ρ² law.
 
-From the ρ < 10 census, pairs with ρ < 1 arrive at 4.1 per unit of ln ln b, and a third of them
+From the ρ < 10 census, pairs with ρ < 1 arrive at 4.2 per unit of ln ln b, and a third of them
 (∫₀¹ 2ρ(1−ρ)dρ) should fall inside a block: **about 1.4 failures per unit of ln ln b**. The direct
-count Σ(1 − ρ) over the nine observed pairs gives 1.5 per unit. The two agree.
+count Σ(1 − ρ) over the eleven observed pairs gives 1.8 per unit. Same size.
 
 > **Conjecture (mine, against the question's).** The determinant conjecture is false in base 2 as
 > well: there are infinitely many blocks b with det M = 0, and their number up to B grows like
 > c·ln ln B with c ≈ 1.4. The same holds for every base and every way of placing the cuts with
 > block length ≈ b (with a constant depending on the base).
 
-ln ln B is nearly constant, which is why a 7.5 % coincidence can survive this far and why the first
+ln ln B is nearly constant, which is why a 4 % coincidence can survive this far and why the first
 counterexample may be out of reach of enumeration: with rate 1.4, the chance of a failure beyond
-block 75,819 reaches one half only near **block 10⁸ (primes near 10¹⁷)**, and 95 % only near
-block 10⁴³.
+block 147,418 reaches one half only near **block 3·10⁸ (primes near 10¹⁸)**, and 95 % only near
+block 10⁴⁴.
 
 ## 6. What I did not do
 
@@ -175,12 +185,13 @@ block 10⁴³.
 
 | file | what |
 |---|---|
-| `orders.py` | ord_p(2) for all primes below 2^L, segmented, numba, 4 cores: 2³² in 2 min, 2³⁶ in 31 min |
+| `orders.py` | ord_p(2) for all primes below 2^L, segmented, numba, 4 cores: 2³² in 2 min, 2³⁶ in 31 min, 2³⁸ in 2 h more |
 | `boundaries.py` | first prime of every block |
 | `analysis.py` | strays, chains, cycles (exact determinant of any block with a cycle), pairs |
 | `final.py` | close pairs with ρ, shifted partitions, offsets census |
 | `stats.py` | sanity checks and the heuristic rates |
 | `verify.py` | brute force from the definition: blocks ≤ 150, short windows, shifted partitions |
 | `orders_base.py`, `bases.py`, `bases.sh`, `verify_base.py` | the same for another base a; `data/base<a>.json`, `data/verify_base*.json` |
-| `pipeline.sh`, `merge.py` | glue |
-| `data/final.json`, `data/res36.json`, `data/verify.json`, `data/*.log` | results |
+| `powers.py` | bases 4, 8, 16, 32 derived from the base-2 orders |
+| `pipeline.sh`, `stage3.sh`, `merge.py` | glue |
+| `data/final.json` (2³⁸), `data/final36.json`, `data/res38.json`, `data/res36.json`, `data/verify.json`, `data/*.log` | results |

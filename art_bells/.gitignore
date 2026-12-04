@@ -4,5 +4,4 @@ math/data/partial.json
 math/data/*.done
 __pycache__/
 math/__pycache__/
-math/data/orders38.log
 math/data/final32.json

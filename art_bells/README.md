@@ -26,9 +26,9 @@ pq is a number that passes Fermat's test without being prime (341 = 11·31 is th
 
 | | |
 |---|---|
-| **Nine Cords Short Enough for One Street, and Every One Crosses the Water** (2048², the long view) | Every pseudoprime pair below 2³⁶ whose factors stand less than a street apart; the river is the block boundary; white stones every tenth of a street |
+| **Eleven Cords Short Enough for One Street, and Every One Crosses the Water** (2048², the long view) | Every pseudoprime pair below 2³⁸ whose factors stand less than a street apart; the river is the block boundary; white stones every tenth of a street |
 
-![Nine Cords Short Enough for One Street, and Every One Crosses the Water](river_2048.png)
+![Eleven Cords Short Enough for One Street, and Every One Crosses the Water](river_2048.png)
 
 | | |
 |---|---|
@@ -47,19 +47,20 @@ pq is a number that passes Fermat's test without being prime (341 = 11·31 is th
 * **Lemma.** The determinant is 1 unless the off-diagonal ones of the block close into a ring; the
   shortest ring is a pair p, q with both dividing 2^(p−q) − 1, which is the same as pq being a
   base-2 pseudoprime.
-* **Checked.** I computed ord_p(2) for all 2,874,398,515 primes below 2³⁶. In every block up to the
-  75,819th there is no ring of any length, so the determinant is 1 (the question had 3,999 blocks).
-* **But it is luck.** Nine pseudoprime pairs are short enough to fit in one block; all nine straddle
-  a boundary, a 7.5 % coincidence. Start the blocks one prime later, (2), (3,5), (7,11,13), …, and
+* **Checked.** I computed ord_p(2) for all 10,866,266,172 primes below 2³⁸. In every block up to the
+  147,418th there is no ring of any length, so the determinant is 1 (the question had 3,999 blocks).
+* **But it is luck.** Eleven pseudoprime pairs are short enough to fit in one block; all eleven
+  straddle a boundary, a 4 % coincidence. Start the blocks one prime later, (2), (3,5), (7,11,13), …, and
   the 41st block (the primes 6311…6679) has determinant 0. Seven consecutive primes 11…31 already do.
 * **Almost every other base fails.** With a in place of 2 the same statement is false for
   a = 3, 4, 5, 6, 7, 9, 10, 11, 12, 13: I give a block with determinant 0 for each (bases 4 and 6:
   the block 29, 31, 37, 41, 43; base 3: block 3,877), each recomputed from the definition. Base 8
-  survives so far, like base 2. The near-miss count predicts 31 pairs inside a block over the
+  survives so far, like base 2 (it inherits base 2's near misses; that pair of survivors is the
+  one thing I would look at for hidden structure). The near-miss count predicts 31 pairs inside a block over the
   eleven bases and 1.4 surviving bases among the twelve; there are 27 and 2.
 * **Conjecture (mine).** The conjecture is false, with about 1.4·ln ln B failing blocks up to block
   B. The count of close pairs follows this law in the data (constant per unit of ln ln b, and ∝ ρ²).
-  On that rate the first failure has even odds of lying before block 10⁸, primes near 10¹⁷.
+  On that rate the first failure has even odds of lying before block 3·10⁸, primes near 10¹⁸.
 
 ## Six ideas, five sheets
 
@@ -95,8 +96,8 @@ python3 river.py 2048 towns_2048.png math/data/final.json bases
 
 A town was built one street at a time, each street one house longer than the last. Every house
 kept a bell and its own count. Now and then two bells vouched for each other and somebody ran a red
-cord between their towers. Nine cords were short enough to lie along a single street. I walked all
-seventy-five thousand streets: every one of the nine crosses the river.
+cord between their towers. Eleven cords were short enough to lie along a single street. I walked a
+hundred and forty-seven thousand streets: every one of the eleven crosses the river.
 In ten of the eleven towns next door, where they count in threes and fives and sixes, a cord lies
 along a street before long. Ours is not a better town. It has been lucky.
 
