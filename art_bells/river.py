@@ -37,7 +37,7 @@ if MODE == "near":
         rows.append(dict(left="street %s" % format(r["block"], ","), right="street %s" % format(r["block"] + 1, ","),
                          towers=[(xa, r["q"]), (xb, r["p"])], seed=r["q"]))
 else:
-    BASES = [2, 3, 5, 6, 7, 10, 11, 12, 13]
+    BASES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
     nfail = 0
     for a in BASES:
         if a == 2:
@@ -95,7 +95,7 @@ def xc(y):
 def rw(y):
     return 34 + 64 * (y - HOR) / (CAP - HOR)
 
-ys = [HOR + 250 + i * (CAP - HOR - 420) / max(1, N - 1) for i in range(N)]
+ys = [HOR + (250 if N <= 10 else 170) + i * (CAP - HOR - (420 if N <= 10 else 300)) / max(1, N - 1) for i in range(N)]
 dyr = (ys[1] - ys[0]) if N > 1 else 400
 # terraces
 bounds = [HOR] + [(ys[i] + ys[i + 1]) / 2 + 70 for i in range(N - 1)] + [CAP]
@@ -150,6 +150,8 @@ def tower(x, y, s, seed):
 for i, r in enumerate(rows):
     y = ys[i] + 60
     s = (0.90 + 0.30 * i / max(1, N - 1)) * min(1.0, 7.4 / N)
+    if N > 10:
+        y -= 20
     c = xc(y)
     # the road = the two streets, with a small stone bridge, and milestones every tenth of a street
     wall.line([(X0, y + 10), (c - rw(y) - 4, y + 10)], (238, 226, 196), 15)
@@ -161,7 +163,7 @@ for i, r in enumerate(rows):
             mx = c + sgn * L * m / 10
             if abs(mx - c) > rw(y) + 30:
                 wall.poly([(mx - 7, y + 4), (mx + 7, y + 4), (mx + 7, y - 16), (mx - 7, y - 16)], LIME, ew=1.6, ink=False)
-    fs = 46
+    fs = 46 if N <= 10 else 40
     xs_t = []
     if r["towers"]:
         (ga, va), (gb, vb) = r["towers"]
@@ -180,12 +182,12 @@ for i, r in enumerate(rows):
             elif close_together and k_ == 0:
                 wall.text(xt - 60, y + 62, format(val, ","), fs, INK, font=SERIF_B, anchor="rm")
             else:
-                wall.text(xt, y + 62, format(val, ","), fs, INK, font=SERIF_B)
+                wall.text(xt, y + (62 if N <= 10 else 50), format(val, ","), fs, INK, font=SERIF_B)
     if MODE == "near":
         wall.text(X0 + 40, y - 70, r["left"], fs, INK, font=SERIF_I, anchor="lm")
         wall.text(X1 - 40, y - 70, r["right"], fs, INK, font=SERIF_I, anchor="rm")
     else:                       # the right bank is empty here: the name of the town goes on it
-        wall.text(c + L * 0.52, y - 62, r["left"], 58, INK, font=SERIF_B)
+        wall.text(c + L * 0.52, y - (62 if N <= 10 else 50), r["left"], 58 if N <= 10 else 50, INK, font=SERIF_B)
     for m in range(7):
         tx = fr.uniform(X0 + 420, X1 - 420)
         if MODE != "near" and abs(tx - (c + L * 0.52)) < 430:
@@ -197,7 +199,7 @@ for i, r in enumerate(rows):
             else:
                 cypress(tx, y - 4, fr.uniform(70, 110) * s)
     if r.get("note"):
-        wall.text(c - L * 0.5, y - 110 * s, r["note"], fs, INK, font=SERIF_I)
+        wall.text(c - L * 0.5, y - (110 * s if N <= 10 else 52), r["note"], fs + 4, INK, font=SERIF_I)
 
 # caption
 wall.poly([(X0, CAP), (X1, CAP), (X1, Y1), (X0, Y1)], (236, 226, 204), ew=3)
@@ -217,11 +219,11 @@ else:
     title = f"IN {WORDS.get(nfail, nfail)} OF THE {WORDS.get(N - 1, N - 1)} NEIGHBOURING TOWNS A CORD LIES ON ONE BANK"
     lines = ["The same town with a in place of 2: the bell of p tolls every ord(a mod p) beats.   Each terrace is one base; the river is the end of the street.",
              "Where two vouching bells share a street among the first 20,161, the first such street is drawn: its determinant is 0, and the conjecture fails for that base.",
-             "Base 2, the question's own, is the top terrace: nothing yet.   (MathOverflow 518397)"]
+             "Base 2, the question's own, is the top terrace: nothing yet.   Base 8 inherits base 2's near misses and adds seven of its own, none on one bank.   (MathOverflow 518397)"]
 wall.text(2048, CAP + 88, title, 60, INK, font=SERIF, spacing=0.08)
 for li, tx in enumerate(lines):
     wall.text(2048, CAP + 178 + 70 * li, tx, 50, INK, font=SERIF_I)
 cosmati_band(wall, 40, 40, 4056, 4056, 110, ((186, 70, 54), (86, 118, 160), GOLD, (84, 52, 44)))
-arr = wall.age(losses=3, cracks=6, seed=31, loss_seeds=[(0.06, 0.09, 0.035), (0.96, 0.42, 0.026), (0.04, 0.70, 0.02)])
+arr = wall.age(losses=3, cracks=6, seed=31, loss_seeds=[(0.06, 0.09, 0.035), (0.60, 0.115, 0.024), (0.03, 0.70, 0.018)])
 Image.fromarray(arr).save(out)
 print("saved", out)

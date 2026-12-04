@@ -1,0 +1,2 @@
+base 9 : blocks 4..20161  strays 45682  close pairs 10  inside one block 3  sum(1-rho) 2.62
+blocks with det != 1: [(6, 0, [(73, 97)]), (1086, 0, [(8808551, 8820601)]), (3877, 0, [(132622057, 132668299)])]

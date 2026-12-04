@@ -90,7 +90,7 @@ That the truth so far is a matter of where the cuts fall is easy to demonstrate:
   survive among c < 400, but that census is nearly trivial: a first block of 8 or more primes
   already swallows 11 and 31.)
 
-## 4. The same question in other bases: it fails every time
+## 4. The same question in other bases: it fails in ten of eleven
 
 Replace 2 by a: M[i][j] = 1 iff pⱼ | a^(pᵢ−1) − 1. Lemmas 1 and 2 hold word for word (with base-a
 pseudoprimes). `orders_base.py` + `bases.py` repeat the whole computation for all primes below 2³²
@@ -100,24 +100,35 @@ pseudoprimes). `orders_base.py` + `bases.py` repeat the whole computation for al
 |---|---|---|---|---|---|---|
 | 2 | **none (≤ 75,819)** | | | 9 | 0 | 2.14 |
 | 3 | **3,877** | 132,622,057 × 132,668,299 | 3,877 | 5 | 1 | 1.18 |
+| 4 | **4** | 29 × 43 | 4, 7, 46, 247, 294 | 23 | 6 | 6.68 |
 | 5 | **149** | 118,801 × 119,701 | 149 | 4 | 1 | 1.26 |
 | 6 | **4** | 31 × 43 | 4, 19, 46, 1,847, 10,727 | 9 | 5 | 4.03 |
 | 7 | **151** | 122,131 × 123,311 | 151 | 8 | 1 | 2.19 |
+| 8 | **none (≤ 20,161)** | | | 15 | 0 | 3.59 |
+| 9 | **6** | 73 × 97 | 6, 1,086, 3,877 | 10 | 3 | 2.62 |
 | 10 | **9** | 211 × 241 | 9, 212 | 5 | 2 | 1.92 |
 | 11 | **417** | 1,123,181 × 1,124,443 | 417, 1,573 | 5 | 2 | 2.24 |
 | 12 | **43** | 7,489 × 7,681 | 43, 96, 440, 670 | 10 | 4 | 3.12 |
 | 13 | **14** | 601 × 641 | 14, 2,734 | 7 | 2 | 2.63 |
 
-> **Theorem (by explicit example).** For each a ∈ {3, 5, 6, 7, 10, 11, 12, 13} the base-a version of the
-> conjecture is false: the block listed has determinant 0.
+> **Theorem (by explicit example).** For each a ∈ {3, 4, 5, 6, 7, 9, 10, 11, 12, 13} the base-a version
+> of the conjecture is false: the block listed has determinant 0.
 
 Each first failing block was recomputed from the definition (`verify_base.py`: every entry by `pow`,
-the determinant exactly through Lemma 1 and again modulo two large primes): e.g. base 6, block 4 is
-(29, 31, 37, 41, 43) and 31·43 = 1333 is a pseudoprime to base 6; base 3, block 3,877 is the 3,878
-primes from 132,604,421 on and holds 132,622,057 and 132,668,299.
+the determinant exactly through Lemma 1 and again modulo two large primes). Examples: bases 4 and 6
+already fail at block 4 = (29, 31, 37, 41, 43), where 29·43 and 31·41 are pseudoprimes to base 4 and
+31·43 = 1333 to base 6; base 3 fails at block 3,877, the 3,878 primes from 132,604,421 on, which
+holds 132,622,057 and 132,668,299.
 
-Over the eight bases the heuristic count Σ(1 − ρ) predicts **18.6** failing blocks; there are
-**18**. Base 2, with 2.1 expected and none found, is simply the lucky one of nine.
+Over the eleven bases 3 … 13 the near-miss count Σ(1 − ρ) predicts **31.5** pairs inside a block;
+there are **27** (in 26 failing blocks). The bases are not independent (a pair for base a is a pair
+for a², a³; base 9 repeats base 3's block 3,877).
+
+**Base 8 survives too**, up to block 20,161. It inherits base 2's eight near misses below 2³² and
+adds seven of its own (among them 241 and 257, two primes apart, with the cut falling between
+them); all fifteen straddle. Taking e^(−Σ(1−ρ)) as each base's chance of surviving this far, the
+expected number of survivors among the twelve bases 2 … 13 is 1.4. There are two. Nothing here
+asks for an explanation beyond chance.
 
 ## 5. Heuristic: how many close pairs should there be?
 

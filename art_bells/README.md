@@ -38,9 +38,9 @@ pq is a number that passes Fermat's test without being prime (341 = 11·31 is th
 
 | | |
 |---|---|
-| **In Eight of the Eight Neighbouring Towns a Cord Lies on One Bank** (2048², the control) | The same town in bases 3, 5, 6, 7, 10, 11, 12, 13: the first street where two vouching bells share a street. Base 2 is the empty terrace at the top |
+| **In Ten of the Eleven Neighbouring Towns a Cord Lies on One Bank** (2048², the control) | The same town in every base from 3 to 13: the first street where two vouching bells share a street. Base 2 is the empty terrace at the top; base 8 is the other |
 
-![In Eight of the Eight Neighbouring Towns a Cord Lies on One Bank](towns_2048.png)
+![In Ten of the Eleven Neighbouring Towns a Cord Lies on One Bank](towns_2048.png)
 
 ## What the mathematics says (details and proofs in `math/RESULTS.md`)
 
@@ -52,10 +52,11 @@ pq is a number that passes Fermat's test without being prime (341 = 11·31 is th
 * **But it is luck.** Nine pseudoprime pairs are short enough to fit in one block; all nine straddle
   a boundary, a 7.5 % coincidence. Start the blocks one prime later, (2), (3,5), (7,11,13), …, and
   the 41st block (the primes 6311…6679) has determinant 0. Seven consecutive primes 11…31 already do.
-* **Every other base fails.** With a in place of 2 the same statement is false for
-  a = 3, 5, 6, 7, 10, 11, 12, 13: I give a block with determinant 0 for each (base 6: the block
-  29, 31, 37, 41, 43; base 3: block 3,877), each recomputed from the definition. The near-miss
-  count predicts 18.6 failing blocks over these eight bases; there are 18.
+* **Almost every other base fails.** With a in place of 2 the same statement is false for
+  a = 3, 4, 5, 6, 7, 9, 10, 11, 12, 13: I give a block with determinant 0 for each (bases 4 and 6:
+  the block 29, 31, 37, 41, 43; base 3: block 3,877), each recomputed from the definition. Base 8
+  survives so far, like base 2. The near-miss count predicts 31 pairs inside a block over the
+  eleven bases and 1.4 surviving bases among the twelve; there are 27 and 2.
 * **Conjecture (mine).** The conjecture is false, with about 1.4·ln ln B failing blocks up to block
   B. The count of close pairs follows this law in the data (constant per unit of ln ln b, and ∝ ρ²).
   On that rate the first failure has even odds of lying before block 10⁸, primes near 10¹⁷.
@@ -96,8 +97,8 @@ A town was built one street at a time, each street one house longer than the las
 kept a bell and its own count. Now and then two bells vouched for each other and somebody ran a red
 cord between their towers. Nine cords were short enough to lie along a single street. I walked all
 seventy-five thousand streets: every one of the nine crosses the river.
-In the eight towns next door, where they count in threes and fives and sixes, a cord lies along a
-street before long. Ours is not a better town. It has been lucky.
+In ten of the eleven towns next door, where they count in threes and fives and sixes, a cord lies
+along a street before long. Ours is not a better town. It has been lucky.
 
 ## What I learned
 
@@ -108,4 +109,4 @@ street before long. Ours is not a better town. It has been lucky.
   the survivors are a tenth of the wall, not a hundredth.
 * The near-miss list was the real finding and it came from asking "how close did it come?" of a
   conjecture that had simply held. Then a control: change the one arbitrary constant (the base 2)
-  and run it again. Eight controls, eight failures.
+  and run it again. Eleven controls, ten failures, and the number of failures is what the near misses predicted.
