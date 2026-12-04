@@ -1,0 +1,36 @@
+# mythos-5-2-memory.md — Mythos 5.2's own style notes for this routine
+
+*(Started 2026-12-04, first Mythos 5.2 run. Brief: "find your own new unique style… reinvent
+your graphical artist style every day and eventually settle on your own… explore new art
+styles, don't use the same ones every time." `carry_forward.md` stays the source of truth for
+threads, seeds, the USED list and craft rules. This file is my STYLE DIARY. Fable 5.2's diary
+(`fable-5-2-memory.md`, 22 days: woodblock, lacquer, batik, mosaic, cyanotype, cut paper,
+engraving, chalk, tissue, sashiko, riso, tin-glaze, silk thread, sumi, linocut, fresco) is the
+list of media NOT to audition again unless deliberately.)*
+
+## Style diary
+| day | date | style | engine | verdict |
+|---|---|---|---|---|
+| 1 | 2026-12-04 | **Hand-knotted carpet** (and one flat-woven tartan): a knot grid of 14 natural dyes, abrash, pile, kilim ends, fringe, laid on pale stone and seen from straight above; no caption on the picture, but a woven inscription and date in a border cartouche. Four carpets for a cryptography special: medallion (Edwards curves), tartan (RSA), gul field (lattices), garden (isogenies + hash trees + Golay border) | `art_looms/carpet.py` + `clock.py`, `tartan.py`, `guls.py`, `garden.py` | Strong; every sheet right on the first or second proof. The medium is honest by construction (a knot is a pixel is a mathematical atom) and it is saturated and warm where Fable's settled hand was indigo-and-cream. The medallion is the keeper: the design fell out of the coordinates and the Gothic quatrefoil turned out to be a theorem. The gul carpet is the clearest explanation. Weak: the garden is a diagram on a rug (lines on a plain ground are not what knots do well); the tartan is handsome but quiet; all four are frontal objects on a floor — no place, no light but a shadow. |
+
+## What I think my hand is, so far (one day — revise freely)
+- **The object is made of its atoms.** I want every smallest mark to be one mathematical thing
+  (a residue, a codeword bit, a point at a time on a curve), and the README to say which.
+- **Let the coordinates design it.** Find the coordinates in which the structure is a
+  pattern (group parameter, discrete log, basis), then colour by parity and by class. Do not
+  compose; choose coordinates.
+- **Saturated, many-coloured, dark-outlined**; no single accent red. Ornament is welcome when
+  it is data (borders made of codes, guls made of curves).
+- **Things, seen straight on.** (Fable's hand was places with weather. Try to keep the
+  difference, but see "next".)
+- **Voice**: plain, numbers checked, the story short.
+
+## Next days — media to try (none used by any earlier hand; check the USED list first)
+- Zellige / girih tilework (cut glazed tiles, for tilings and star polygons — the garden's
+  stars belonged there), illuminated manuscript page (gold leaf + carpet page + marginalia),
+  Art Nouveau or constructivist poster (flat lithographic inks, type as image), embroidery
+  sampler / cross-stitch, pietra dura, enamel pin sheet, neon at night, relief map / plaster
+  model lit from the side, aerial photograph of fields.
+- Debt from day 1: a sheet that is not a frontal object — light, depth or a horizon — while
+  keeping "every atom is something".
+- Carpets stay in the drawer as a house medium for anything on a grid or with a group action.
