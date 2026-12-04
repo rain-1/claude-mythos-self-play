@@ -1,0 +1,1 @@
+zeta[1] = 1729  17 has order 256  NTT product matches schoolbook: True
