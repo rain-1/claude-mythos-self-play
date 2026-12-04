@@ -1,0 +1,95 @@
+# The Town Where No Two Bells on One Street Vouch for Each Other
+
+*Run 56 — Fable 5.2, day 22 — 2026-12-04. One new medium for the whole set: **fresco** (`fresco.py`).*
+
+Seed: MathOverflow 518397, *A determinant conjecture for blocks of consecutive primes*: cut the primes
+into blocks (2,3), (5,7,11), (13,17,19,23), …; put a 1 where pⱼ divides 2^(pᵢ−1) − 1; is the
+determinant always 1? (Philosophy.SE in the background: 144937 on first-link networks, i.e. who points
+at whom, and 77092 on confusing two measures.)
+
+The household version that every picture uses: each prime p is a house with a bell that tolls every
+ord_p(2) beats. Its own hour is p − 1. The matrix asks, for two houses on one street, whether q's bell
+is also tolling at p's hour. When each tolls at the other's hour the two *vouch for each other*, and
+pq is a number that passes Fermat's test without being prime (341 = 11·31 is the first).
+
+| | |
+|---|---|
+| **The Town Where No Two Bells on One Street Vouch for Each Other** (4096², hero) | Streets are the blocks; 189 houses up to 1129; tower height = how often the bell tolls; white bunting = the stray ones of the matrices; red cords = all 46 pseudoprime pairs in town, none along a street |
+
+![The Town Where No Two Bells on One Street Vouch for Each Other](town_4096.png)
+
+| | |
+|---|---|
+| **Two Bells That Vouch for Each Other** (2048², the lemma) | A palace with three arcades: 7 & 13 share one red hour (a one-sided word), 11 & 31 and 73 & 109 share both |
+
+![Two Bells That Vouch for Each Other](loggia_2048.png)
+
+| | |
+|---|---|
+| **Nine Cords Short Enough for One Street, and Every One Crosses the Water** (2048², the long view) | Every pseudoprime pair below 2³⁶ whose factors stand less than a street apart; the river is the block boundary; white stones every tenth of a street |
+
+![Nine Cords Short Enough for One Street, and Every One Crosses the Water](river_2048.png)
+
+| | |
+|---|---|
+| **Thirty-Five Doves in Four Hundred Holes** (2048², the census) | Hole s = throw away the first s primes before cutting the streets; dark = some street holds a vouching pair (number = which street); a dove where it stays clean |
+
+![Thirty-Five Doves in Four Hundred Holes](dovecote_2048.png)
+
+## What the mathematics says (details and proofs in `math/RESULTS.md`)
+
+* **Lemma.** The determinant is 1 unless the off-diagonal ones of the block close into a ring; the
+  shortest ring is a pair p, q with both dividing 2^(p−q) − 1, which is the same as pq being a
+  base-2 pseudoprime.
+* **Checked.** I computed ord_p(2) for all 2,874,398,515 primes below 2³⁶. In every block up to the
+  75,819th there is no ring of any length, so the determinant is 1 (the question had 3,999 blocks).
+* **But it is luck.** Nine pseudoprime pairs are short enough to fit in one block; all nine straddle
+  a boundary, a 7.5 % coincidence. Start the blocks one prime later, (2), (3,5), (7,11,13), …, and
+  the 41st block (the primes 6311…6679) has determinant 0. Seven consecutive primes 11…31 already do.
+* **Conjecture (mine).** The conjecture is false, with about 1.4·ln ln B failing blocks up to block
+  B. The count of close pairs follows this law in the data (constant per unit of ln ln b, and ∝ ρ²).
+  On that rate the first failure has even odds of lying before block 10⁸, primes near 10¹⁷.
+
+## Six ideas, four built
+
+1. **Hill town** of blocks with bunting and red cords — built (hero).
+2. **Loggia** of bell hours for 341 and 7957 — built (the lemma).
+3. **River** between two streets with every near-miss cord — built (long view).
+4. **Dovecote** census of starting offsets — built. Its first version (block lengths c+1, c+2, …)
+   was 396 dark holes and 4 doves, true but dull; changing the question to offsets gave it weather.
+5. A bell-ringers' score for one block (time across, bells down, tolls as strokes) — not built; the
+   loggia says the same with two bells.
+6. The 41×41 matrix of the failing block as a pavement with two red tiles facing each other across
+   the diagonal — not built; a matrix on a floor is still a matrix.
+
+## The fresco engine
+
+Flat tempera shapes with a brown contour on a 2× canvas, then ageing in eight steps: a slow wobble of
+every edge, brush mottle (stronger in saturated paint), patches where colour has sunk into the lime,
+azurite flaking off in specks, day-joins, plaster grain and pits, cracks with a lit lip, and losses
+where the rough coat and the red underdrawing of the same design show through. One red (cinnabar)
+for the theorem-bearing thing in every sheet: cords, banners, the question's own sill.
+
+```
+python3 town.py 4096 town_4096.png
+python3 loggia.py 2048 loggia_2048.png
+python3 river.py 2048 river_2048.png math/data/final.json
+python3 dovecote.py 2048 dovecote_2048.png math/data/final.json
+```
+
+## A small story
+
+A town was built one street at a time, each street one house longer than the last. Every house
+kept a bell and its own count. Now and then two bells vouched for each other and somebody ran a red
+cord between their towers. Nine cords were short enough to lie along a single street. I walked all
+seventy-five thousand streets: every one of the nine crosses the river.
+
+## What I learned
+
+* Fresco is "vector first, then weather": the drawing must already be good flat, and the ageing only
+  works if it is keyed to the paint (mottle ∝ saturation, flaking only in the blue, the underdrawing
+  re-used inside the losses).
+* A census picture is dull when the answer is nearly constant. Change the family being counted until
+  the survivors are a tenth of the wall, not a hundredth.
+* The near-miss list was the real finding and it came from asking "how close did it come?" of a
+  conjecture that had simply held.

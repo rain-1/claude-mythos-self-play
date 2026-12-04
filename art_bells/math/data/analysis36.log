@@ -1,0 +1,47 @@
+kept primes 2093620 complete blocks 75819 last prime in them 68718864112
+strays: 122930
+blocks      2..     3  mean strays 0.000  max 0
+blocks      4..     7  mean strays 0.750  max 2
+blocks      8..    15  mean strays 0.625  max 2
+blocks     16..    31  mean strays 0.500  max 2
+blocks     32..    63  mean strays 0.781  max 5
+blocks     64..   127  mean strays 0.953  max 7
+blocks    128..   255  mean strays 1.656  max 14
+blocks    256..   511  mean strays 1.039  max 28
+blocks    512..  1023  mean strays 1.186  max 31
+blocks   1024..  2047  mean strays 1.397  max 69
+blocks   2048..  4095  mean strays 1.271  max 68
+blocks   4096..  8191  mean strays 1.597  max 222
+blocks   8192.. 16383  mean strays 1.482  max 445
+blocks  16384.. 32767  mean strays 1.680  max 684
+blocks  32768.. 65535  mean strays 1.650  max 1025
+blocks  65536.. 75819  mean strays 1.695  max 1429
+blocks with a chain of two strays: 13  longest chain: 2
+blocks with a cycle: []
+two-factor pseudoprimes with factors within 10 block-widths: 608
+  96387738301 = 309583 * 311347  ord 441, 882  primes #26773, #26905  block 230 (+1)  rho 0.571
+  128027831 = 11161 * 11471  ord 310, 155  primes #1352, #1383  block 51 (+1)  rho 0.596
+  122448537914657745337 = 11065403857 * 11065889641  ord 6747, 2076  primes #501216317, #501237318  block 31660 (+1)  rho 0.663
+  165671852314159 = 12863881 * 12878839  ord 2493, 7479  primes #841015, #841921  block 1296 (+1)  rho 0.699
+  42485119 = 6361 * 6679  ord 53, 159  primes #829, #861  block 40 (+1)  rho 0.780
+  8745277 = 2857 * 3061  ord 102, 204  primes #415, #438  block 28 (+1)  rho 0.793
+  9480461 = 2971 * 3191  ord 110, 55  primes #429, #452  block 28 (+1)  rho 0.793
+  339455847691976801 = 582551201 * 582705601  ord 15440, 77200  primes #30460585, #30468230  block 7804 (+1)  rho 0.980
+  1572360772690232221 = 1253821801 * 1254054421  ord 23262, 232620  primes #63026301, #63037368  block 11226 (+1)  rho 0.986
+  38439523 = 6043 * 6361  ord 318, 53  primes #788, #829  block 39 (+1)  rho 1.025
+  7957 = 73 * 109  ord 9, 36  primes #21, #29  block 6 (+1)  rho 1.143
+  8249418540932633 = 90790001 * 90862633  ord 72632, 9079  primes #5260193, #5264142  block 3243 (+1)  rho 1.217
+  31224780986591 = 5579617 * 5596223  ord 437, 8303  primes #385872, #386954  block 877 (+2)  rho 1.232
+  1173658439617 = 1079809 * 1086913  ord 1776, 3552  primes #84253, #84770  block 409 (+2)  rho 1.261
+  7355064227713441 = 85724839 * 85798519  ord 921, 307  primes #4983375, #4987451  block 3156 (+1)  rho 1.291
+  3037203431 = 54361 * 55871  ord 1510, 151  primes #5529, #5671  block 104 (+2)  rho 1.352
+  8289088452108977 = 91002193 * 91086689  ord 42248, 42248  primes #5271770, #5276400  block 3246 (+2)  rho 1.426
+  536357053 = 22573 * 23761  ord 1188, 594  primes #2524, #2643  block 70 (+2)  rho 1.676
+  249841 = 433 * 577  ord 72, 144  primes #84, #106  block 12 (+2)  rho 1.692
+  265911490404107 = 16286033 * 16327579  ord 20773, 41546  primes #1048325, #1050808  block 1447 (+2)  rho 1.715
+  735376392012763 = 27090529 * 27145147  ord 27309, 54618  primes #1688380, #1691574  block 1837 (+1)  rho 1.738
+  100860997 = 9649 * 10453  ord 402, 804  primes #1192, #1278  block 48 (+2)  rho 1.755
+  2701 = 37 * 73  ord 36, 9  primes #12, #21  block 4 (+2)  rho 1.800
+  40361197 = 6043 * 6679  ord 318, 159  primes #788, #861  block 39 (+2)  rho 1.825
+  24761034097 = 155377 * 159361  ord 166, 3984  primes #14303, #14627  block 168 (+2)  rho 1.917
+sum of (1-rho)+ : 2.138630667121001
