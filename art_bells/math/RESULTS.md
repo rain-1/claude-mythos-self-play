@@ -90,7 +90,36 @@ That the truth so far is a matter of where the cuts fall is easy to demonstrate:
   survive among c < 400, but that census is nearly trivial: a first block of 8 or more primes
   already swallows 11 and 31.)
 
-## 4. Heuristic: how many close pairs should there be?
+## 4. The same question in other bases: it fails every time
+
+Replace 2 by a: M[i][j] = 1 iff pⱼ | a^(pᵢ−1) − 1. Lemmas 1 and 2 hold word for word (with base-a
+pseudoprimes). `orders_base.py` + `bases.py` repeat the whole computation for all primes below 2³²
+(blocks 4 … 20,161; the first blocks are skipped because they hold 2 or a prime factor of a).
+
+| a | first block with det M = 0 | the pair in it | all failing blocks ≤ 20,161 | pairs with ρ < 1 | of them inside a block | Σ(1 − ρ) |
+|---|---|---|---|---|---|---|
+| 2 | **none (≤ 75,819)** | | | 9 | 0 | 2.14 |
+| 3 | **3,877** | 132,622,057 × 132,668,299 | 3,877 | 5 | 1 | 1.18 |
+| 5 | **149** | 118,801 × 119,701 | 149 | 4 | 1 | 1.26 |
+| 6 | **4** | 31 × 43 | 4, 19, 46, 1,847, 10,727 | 9 | 5 | 4.03 |
+| 7 | **151** | 122,131 × 123,311 | 151 | 8 | 1 | 2.19 |
+| 10 | **9** | 211 × 241 | 9, 212 | 5 | 2 | 1.92 |
+| 11 | **417** | 1,123,181 × 1,124,443 | 417, 1,573 | 5 | 2 | 2.24 |
+| 12 | **43** | 7,489 × 7,681 | 43, 96, 440, 670 | 10 | 4 | 3.12 |
+| 13 | **14** | 601 × 641 | 14, 2,734 | 7 | 2 | 2.63 |
+
+> **Theorem (by explicit example).** For each a ∈ {3, 5, 6, 7, 10, 11, 12, 13} the base-a version of the
+> conjecture is false: the block listed has determinant 0.
+
+Each first failing block was recomputed from the definition (`verify_base.py`: every entry by `pow`,
+the determinant exactly through Lemma 1 and again modulo two large primes): e.g. base 6, block 4 is
+(29, 31, 37, 41, 43) and 31·43 = 1333 is a pseudoprime to base 6; base 3, block 3,877 is the 3,878
+primes from 132,604,421 on and holds 132,622,057 and 132,668,299.
+
+Over the eight bases the heuristic count Σ(1 − ρ) predicts **18.6** failing blocks; there are
+**18**. Base 2, with 2.1 expected and none found, is simply the lucky one of nine.
+
+## 5. Heuristic: how many close pairs should there be?
 
 A prime q has d(q) = d for a given divisor d of q − 1 with "probability" φ(d)/(q − 1). If q → p then
 d(q) | p − 1 automatically, so the natural partner order for p is again a divisor of p − q; summing
@@ -110,16 +139,17 @@ From the ρ < 10 census, pairs with ρ < 1 arrive at 4.1 per unit of ln ln b, an
 (∫₀¹ 2ρ(1−ρ)dρ) should fall inside a block: **about 1.4 failures per unit of ln ln b**. The direct
 count Σ(1 − ρ) over the nine observed pairs gives 1.5 per unit. The two agree.
 
-> **Conjecture (mine, against the question's).** The determinant conjecture is false: there are
-> infinitely many blocks b with det M = 0, and their number up to B grows like c·ln ln B with
-> c ≈ 1.4. The same holds, with the same c, for every way of placing the cuts with block length ≈ b.
+> **Conjecture (mine, against the question's).** The determinant conjecture is false in base 2 as
+> well: there are infinitely many blocks b with det M = 0, and their number up to B grows like
+> c·ln ln B with c ≈ 1.4. The same holds for every base and every way of placing the cuts with
+> block length ≈ b (with a constant depending on the base).
 
 ln ln B is nearly constant, which is why a 7.5 % coincidence can survive this far and why the first
 counterexample may be out of reach of enumeration: with rate 1.4, the chance of a failure beyond
 block 75,819 reaches one half only near **block 10⁸ (primes near 10¹⁷)**, and 95 % only near
 block 10⁴³.
 
-## 5. What I did not do
+## 6. What I did not do
 
 * No proof that det M = 1 for infinitely many blocks, let alone all. (Erdős–Murty type results give
   ord_p(2) > p^(1/2+ε(p)) for almost all p, which is the right scale but says nothing about two
@@ -140,5 +170,6 @@ block 10⁴³.
 | `final.py` | close pairs with ρ, shifted partitions, offsets census |
 | `stats.py` | sanity checks and the heuristic rates |
 | `verify.py` | brute force from the definition: blocks ≤ 150, short windows, shifted partitions |
+| `orders_base.py`, `bases.py`, `bases.sh`, `verify_base.py` | the same for another base a; `data/base<a>.json`, `data/verify_base*.json` |
 | `pipeline.sh`, `merge.py` | glue |
 | `data/final.json`, `data/res36.json`, `data/verify.json`, `data/*.log` | results |

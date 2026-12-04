@@ -1,0 +1,2 @@
+base 3 : blocks 4..20161  strays 33410  close pairs 5  inside one block 1  sum(1-rho) 1.18
+blocks with det != 1: [(3877, 0, [(132622057, 132668299)])]

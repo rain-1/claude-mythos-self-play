@@ -1,0 +1,9 @@
+seg 128/1024  primes so far 28192750  kept 190805  28s
+seg 256/1024  primes so far 54400028  kept 265339  52s
+seg 384/1024  primes so far 79952414  kept 321736  77s
+seg 512/1024  primes so far 105097565  kept 369009  101s
+seg 640/1024  primes so far 129949342  kept 410266  127s
+seg 768/1024  primes so far 154570516  kept 447654  152s
+seg 896/1024  primes so far 179006096  kept 481893  178s
+seg 1024/1024  primes so far 203280221  kept 513496  202s
+done 513496 kept; pi(limit) = 203280221

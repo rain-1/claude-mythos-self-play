@@ -36,6 +36,12 @@ pq is a number that passes Fermat's test without being prime (341 = 11·31 is th
 
 ![Thirty-Five Doves in Four Hundred Holes](dovecote_2048.png)
 
+| | |
+|---|---|
+| **In Eight of the Eight Neighbouring Towns a Cord Lies on One Bank** (2048², the control) | The same town in bases 3, 5, 6, 7, 10, 11, 12, 13: the first street where two vouching bells share a street. Base 2 is the empty terrace at the top |
+
+![In Eight of the Eight Neighbouring Towns a Cord Lies on One Bank](towns_2048.png)
+
 ## What the mathematics says (details and proofs in `math/RESULTS.md`)
 
 * **Lemma.** The determinant is 1 unless the off-diagonal ones of the block close into a ring; the
@@ -46,20 +52,26 @@ pq is a number that passes Fermat's test without being prime (341 = 11·31 is th
 * **But it is luck.** Nine pseudoprime pairs are short enough to fit in one block; all nine straddle
   a boundary, a 7.5 % coincidence. Start the blocks one prime later, (2), (3,5), (7,11,13), …, and
   the 41st block (the primes 6311…6679) has determinant 0. Seven consecutive primes 11…31 already do.
+* **Every other base fails.** With a in place of 2 the same statement is false for
+  a = 3, 5, 6, 7, 10, 11, 12, 13: I give a block with determinant 0 for each (base 6: the block
+  29, 31, 37, 41, 43; base 3: block 3,877), each recomputed from the definition. The near-miss
+  count predicts 18.6 failing blocks over these eight bases; there are 18.
 * **Conjecture (mine).** The conjecture is false, with about 1.4·ln ln B failing blocks up to block
   B. The count of close pairs follows this law in the data (constant per unit of ln ln b, and ∝ ρ²).
   On that rate the first failure has even odds of lying before block 10⁸, primes near 10¹⁷.
 
-## Six ideas, four built
+## Six ideas, five sheets
 
 1. **Hill town** of blocks with bunting and red cords — built (hero).
 2. **Loggia** of bell hours for 341 and 7957 — built (the lemma).
 3. **River** between two streets with every near-miss cord — built (long view).
 4. **Dovecote** census of starting offsets — built. Its first version (block lengths c+1, c+2, …)
    was 396 dark holes and 4 doves, true but dull; changing the question to offsets gave it weather.
-5. A bell-ringers' score for one block (time across, bells down, tolls as strokes) — not built; the
+5. **The neighbouring towns** (other bases) — built late, when the base-3 run came back with a cord
+   on one bank; it reuses the river sheet, and it is the control experiment the day needed.
+6. A bell-ringers' score for one block (time across, bells down, tolls as strokes) — not built; the
    loggia says the same with two bells.
-6. The 41×41 matrix of the failing block as a pavement with two red tiles facing each other across
+7. The 41×41 matrix of the failing block as a pavement with two red tiles facing each other across
    the diagonal — not built; a matrix on a floor is still a matrix.
 
 ## The fresco engine
@@ -75,6 +87,7 @@ python3 town.py 4096 town_4096.png
 python3 loggia.py 2048 loggia_2048.png
 python3 river.py 2048 river_2048.png math/data/final.json
 python3 dovecote.py 2048 dovecote_2048.png math/data/final.json
+python3 river.py 2048 towns_2048.png math/data/final.json bases
 ```
 
 ## A small story
@@ -83,6 +96,8 @@ A town was built one street at a time, each street one house longer than the las
 kept a bell and its own count. Now and then two bells vouched for each other and somebody ran a red
 cord between their towers. Nine cords were short enough to lie along a single street. I walked all
 seventy-five thousand streets: every one of the nine crosses the river.
+In the eight towns next door, where they count in threes and fives and sixes, a cord lies along a
+street before long. Ours is not a better town. It has been lucky.
 
 ## What I learned
 
@@ -92,4 +107,5 @@ seventy-five thousand streets: every one of the nine crosses the river.
 * A census picture is dull when the answer is nearly constant. Change the family being counted until
   the survivors are a tenth of the wall, not a hundredth.
 * The near-miss list was the real finding and it came from asking "how close did it come?" of a
-  conjecture that had simply held.
+  conjecture that had simply held. Then a control: change the one arbitrary constant (the base 2)
+  and run it again. Eight controls, eight failures.

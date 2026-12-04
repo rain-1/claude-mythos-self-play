@@ -6,7 +6,7 @@ The two towers stand at their true places along the streets (milestones every te
 A red cord joins two bells that vouch for each other (pq is a base-2 pseudoprime).
 A counterexample to the determinant conjecture is a cord that does not cross the water.
 
-usage: python3 river.py W out.png final.json
+usage: python3 river.py W out.png final.json [near|bases]
 """
 import sys, math, json
 import numpy as np
@@ -15,10 +15,48 @@ from fresco import Wall, mix, cosmati_band, CONTOUR, SERIF, SERIF_B, SERIF_I
 
 W = int(sys.argv[1]) if len(sys.argv) > 1 else 1024
 out = sys.argv[2] if len(sys.argv) > 2 else "river_proof.png"
-D = json.load(open(sys.argv[3] if len(sys.argv) > 3 else "math/data/final32.json"))
-close = sorted(D["close"], key=lambda r: r["block"])
-N = len(close)
-same = [r for r in close if r["apart"] == 0]
+MODE = sys.argv[4] if len(sys.argv) > 4 else "near"
+D = json.load(open(sys.argv[3] if len(sys.argv) > 3 else "math/data/final.json"))
+
+def place(r):
+    """signed places of the two towers, in street lengths from the river (negative = left bank)"""
+    b = r["block"]; E = b * (b + 3) // 2
+    g1 = (E - r["kq"] + 0.5) / (b + 1.0)
+    if r["apart"] == 0:
+        g2 = -(E - r["kp"] + 0.5) / (b + 1.0)
+    else:
+        g2 = (r["kp"] - E - 0.5) / (b + 2.0) + (r["apart"] - 1)
+    return -g1, g2
+
+rows = []
+if MODE == "near":
+    close = sorted(D["close"], key=lambda r: r["block"])
+    same = [r for r in close if r["apart"] == 0]
+    for r in close:
+        xa, xb = place(r)
+        rows.append(dict(left="street %s" % format(r["block"], ","), right="street %s" % format(r["block"] + 1, ","),
+                         towers=[(xa, r["q"]), (xb, r["p"])], seed=r["q"]))
+else:
+    BASES = [2, 3, 5, 6, 7, 10, 11, 12, 13]
+    nfail = 0
+    for a in BASES:
+        if a == 2:
+            rows.append(dict(left="base 2", right="", towers=[], seed=2,
+                             note="no two vouching bells share a street, in %s streets" % format(D["checked_blocks"], ",")))
+            continue
+        import os
+        if not os.path.exists("math/data/base%d.json" % a):
+            continue
+        Bj = json.load(open("math/data/base%d.json" % a))
+        ins = sorted([r for r in Bj["close"] if r["apart"] == 0], key=lambda r: r["block"])
+        if ins:
+            r = ins[0]; nfail += 1
+            xa, xb = place(r)
+            rows.append(dict(left="base %d  ·  street %s" % (a, format(r["block"], ",")), right="street %s" % format(r["block"] + 1, ","), towers=[(xa, r["q"]), (xb, r["p"])], seed=r["q"],
+                             more=len(Bj["bad"]) - 1))
+        else:
+            rows.append(dict(left="base %d" % a, right="", towers=[], seed=a, note="none in the first %s streets" % format(Bj["blocks"], ",")))
+N = len(rows)
 
 RED = (196, 52, 40); GOLD = (224, 180, 84); LIME = (246, 241, 226); INK = (92, 44, 36)
 WATER = (104, 140, 184); WATER_L = (150, 178, 206)
@@ -109,9 +147,8 @@ def tower(x, y, s, seed):
     wall.poly([(top[0], top[1] - 40 * s), (top[0] + 36 * s, top[1] - 30 * s), (top[0], top[1] - 18 * s)], RED, ew=1.6, ink=False)
     return top
 
-for i, r in enumerate(close):
+for i, r in enumerate(rows):
     y = ys[i] + 60
-    b = r["block"]; E = b * (b + 3) // 2
     s = (0.90 + 0.30 * i / max(1, N - 1)) * min(1.0, 7.4 / N)
     c = xc(y)
     # the road = the two streets, with a small stone bridge, and milestones every tenth of a street
@@ -121,52 +158,69 @@ for i, r in enumerate(close):
     wall.arch(c, y + 20, rw(y) * 1.1, rw(y) * 0.62 + 6, WATER, ew=2)
     for m in range(1, 10):
         for sgn in (-1, 1):
-            mx = c + sgn * (rw(y) + (L - rw(y)) * m / 10) if False else c + sgn * L * m / 10
+            mx = c + sgn * L * m / 10
             if abs(mx - c) > rw(y) + 30:
                 wall.poly([(mx - 7, y + 4), (mx + 7, y + 4), (mx + 7, y - 16), (mx - 7, y - 16)], LIME, ew=1.6, ink=False)
-    # the two towers
-    g1 = (E - r["kq"] + 0.5) / (b + 1.0)
-    if r["apart"] == 0:
-        g2 = -(E - r["kp"] + 0.5) / (b + 1.0)
-    else:
-        g2 = (r["kp"] - E - 0.5) / (b + 2.0) + (r["apart"] - 1)
-    xa = c - g1 * L; xb = c + g2 * L
-    ta = tower(xa, y, s, r["q"]); tb = tower(xb, y, s, r["p"])
-    Ld = tb[0] - ta[0]
-    pts = [(ta[0] + Ld * t, ta[1] + (tb[1] - ta[1]) * t + 0.10 * Ld * 4 * t * (1 - t) * 0.35) for t in np.linspace(0, 1, 60)]
-    wall.line(pts, (120, 30, 28), 8.5)
-    wall.line(pts, RED, 5.6)
     fs = 46
-    for (xt, val, side) in ((xa, r["q"], -1), (xb, r["p"], 1)):
-        if abs(xt - c) < 190:
-            wall.text(xt + side * 60, y + 62, format(val, ","), fs, INK, font=SERIF_B, anchor="lm" if side > 0 else "rm")
-        else:
-            wall.text(xt, y + 62, format(val, ","), fs, INK, font=SERIF_B)
-    wall.text(X0 + 40, y - 70, "street %s" % format(b, ","), fs, INK, font=SERIF_I, anchor="lm")
-    wall.text(X1 - 40, y - 70, "street %s" % format(b + 1, ","), fs, INK, font=SERIF_I, anchor="rm")
-    # a few trees
+    xs_t = []
+    if r["towers"]:
+        (ga, va), (gb, vb) = r["towers"]
+        xa = c + ga * L; xb = c + gb * L
+        xs_t = [xa, xb]
+        ta = tower(xa, y, s, va); tb = tower(xb, y, s, vb)
+        Ld = tb[0] - ta[0]
+        pts = [(ta[0] + Ld * t, ta[1] + (tb[1] - ta[1]) * t + 0.035 * abs(Ld) * 4 * t * (1 - t)) for t in np.linspace(0, 1, 60)]
+        wall.line(pts, (120, 30, 28), 8.5)
+        wall.line(pts, RED, 5.6)
+        close_together = abs(xb - xa) < 420
+        for k_, (xt, val) in enumerate(((xa, va), (xb, vb))):
+            away = 1 if xt > c else -1
+            if abs(xt - c) < 190:                       # next to the water: write on the land side
+                wall.text(xt + away * 60, y + 62, format(val, ","), fs, INK, font=SERIF_B, anchor="lm" if away > 0 else "rm")
+            elif close_together and k_ == 0:
+                wall.text(xt - 60, y + 62, format(val, ","), fs, INK, font=SERIF_B, anchor="rm")
+            else:
+                wall.text(xt, y + 62, format(val, ","), fs, INK, font=SERIF_B)
+    if MODE == "near":
+        wall.text(X0 + 40, y - 70, r["left"], fs, INK, font=SERIF_I, anchor="lm")
+        wall.text(X1 - 40, y - 70, r["right"], fs, INK, font=SERIF_I, anchor="rm")
+    else:                       # the right bank is empty here: the name of the town goes on it
+        wall.text(c + L * 0.52, y - 62, r["left"], 58, INK, font=SERIF_B)
     for m in range(7):
         tx = fr.uniform(X0 + 420, X1 - 420)
-        if min(abs(tx - xa), abs(tx - xb), abs(tx - c)) > 170:
+        if MODE != "near" and abs(tx - (c + L * 0.52)) < 430:
+            continue
+        if min([abs(tx - c)] + [abs(tx - x) for x in xs_t]) > 170:
             if m % 3 == 2:      # a haystack
                 hs = fr.uniform(26, 36) * s
                 wall.poly([(tx - hs, y - 2), (tx + hs, y - 2), (tx + hs * 0.8, y - hs * 1.1), (tx, y - hs * 1.9), (tx - hs * 0.8, y - hs * 1.1)], (232, 200, 120), ew=1.8, ink=False)
             else:
                 cypress(tx, y - 4, fr.uniform(70, 110) * s)
+    if r.get("note"):
+        wall.text(c - L * 0.5, y - 110 * s, r["note"], fs, INK, font=SERIF_I)
 
 # caption
 wall.poly([(X0, CAP), (X1, CAP), (X1, Y1), (X0, Y1)], (236, 226, 204), ew=3)
 wall.line([(X0 + 30, CAP + 22), (X1 - 30, CAP + 22)], (150, 70, 54), 3)
 wall.line([(X0 + 30, Y1 - 22), (X1 - 30, Y1 - 22)], (150, 70, 54), 3)
-num = {8: "EIGHT", 9: "NINE", 10: "TEN", 11: "ELEVEN", 12: "TWELVE", 7: "SEVEN"}.get(N, str(N))
-if not same:
-    title = f"{num} CORDS SHORT ENOUGH FOR ONE STREET, AND EVERY ONE CROSSES THE WATER"
+WORDS = {1: "ONE", 2: "TWO", 3: "THREE", 4: "FOUR", 5: "FIVE", 6: "SIX", 7: "SEVEN", 8: "EIGHT", 9: "NINE", 10: "TEN", 11: "ELEVEN", 12: "TWELVE"}
+if MODE == "near":
+    num = WORDS.get(N, str(N))
+    if not same:
+        title = f"{num} CORDS SHORT ENOUGH FOR ONE STREET, AND EVERY ONE CROSSES THE WATER"
+    else:
+        title = f"{num} CORDS SHORT ENOUGH FOR ONE STREET, AND {WORDS.get(len(same), len(same))} ON ONE BANK"
+    lines = ["Each terrace is two neighbouring streets, each drawn one street long (white stones every tenth); the river is the boundary between them.",
+             "Red cords are all the pseudoprimes pq, among the primes below %s, whose factors stand less than one street apart." % format(2 ** int(math.ceil(math.log2(D["limit"]))), ","),
+             "A cord lying on one bank is what a counterexample looks like.   Had the river run at random, all of these would cross about %d times in 100.   (MathOverflow 518397)" % round(100 * D["dodge"])]
 else:
-    title = f"{num} CORDS SHORT ENOUGH FOR ONE STREET, AND {len(same)} THAT STAYS ON ONE BANK"
+    title = f"IN {WORDS.get(nfail, nfail)} OF THE {WORDS.get(N - 1, N - 1)} NEIGHBOURING TOWNS A CORD LIES ON ONE BANK"
+    lines = ["The same town with a in place of 2: the bell of p tolls every ord(a mod p) beats.   Each terrace is one base; the river is the end of the street.",
+             "Where two vouching bells share a street among the first 20,161, the first such street is drawn: its determinant is 0, and the conjecture fails for that base.",
+             "Base 2, the question's own, is the top terrace: nothing yet.   (MathOverflow 518397)"]
 wall.text(2048, CAP + 88, title, 60, INK, font=SERIF, spacing=0.08)
-wall.text(2048, CAP + 178, "Each terrace is two neighbouring streets, each drawn one street long (white stones every tenth); the river is the boundary between them.", 50, INK, font=SERIF_I)
-wall.text(2048, CAP + 248, "Red cords are all the pseudoprimes pq, among the primes below %s, whose factors stand less than one street apart." % format(2 ** int(math.ceil(math.log2(D["limit"]))), ","), 50, INK, font=SERIF_I)
-wall.text(2048, CAP + 318, "A cord lying on one bank is what a counterexample looks like.   Had the river run at random, all of these would cross about %d times in 100.   (MathOverflow 518397)" % round(100 * D["dodge"]), 50, INK, font=SERIF_I)
+for li, tx in enumerate(lines):
+    wall.text(2048, CAP + 178 + 70 * li, tx, 50, INK, font=SERIF_I)
 cosmati_band(wall, 40, 40, 4056, 4056, 110, ((186, 70, 54), (86, 118, 160), GOLD, (84, 52, 44)))
 arr = wall.age(losses=3, cracks=6, seed=31, loss_seeds=[(0.06, 0.09, 0.035), (0.96, 0.42, 0.026), (0.04, 0.70, 0.02)])
 Image.fromarray(arr).save(out)
