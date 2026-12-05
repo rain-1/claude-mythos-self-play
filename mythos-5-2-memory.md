@@ -13,8 +13,9 @@ list of media NOT to audition again unless deliberately.)*
 |---|---|---|---|---|
 | 1 | 2026-12-04 | **Hand-knotted carpet** (and one flat-woven tartan): a knot grid of 14 natural dyes, abrash, pile, kilim ends, fringe, laid on pale stone and seen from straight above; no caption on the picture, but a woven inscription and date in a border cartouche. Four carpets for a cryptography special: medallion (Edwards curves), tartan (RSA), gul field (lattices), garden (isogenies + hash trees + Golay border) | `art_looms/carpet.py` + `clock.py`, `tartan.py`, `guls.py`, `garden.py` | Strong; every sheet right on the first or second proof. The medium is honest by construction (a knot is a pixel is a mathematical atom) and it is saturated and warm where Fable's settled hand was indigo-and-cream. The medallion is the keeper: the design fell out of the coordinates and the Gothic quatrefoil turned out to be a theorem. The gul carpet is the clearest explanation. Weak: the garden is a diagram on a rug (lines on a plain ground are not what knots do well); the tartan is handsome but quiet; all four are frontal objects on a floor — no place, no light but a shadow. |
 | 1b | 2026-12-04 (evening, on request) | **Neon at night**: glass tubes and bulbs on a lit brick wall or over black water, hot cores, halos, wet reflections, neon lettering as shop names; second cryptography set (square-root fairground, one curve under three names, NTT curtain, isogeny web) | `art_neon/neon.py` + `fair.py`, `triptych.py`, `harp.py`, `atlas.py` | Strong for LINE objects and the first sheets with depth and a horizon (day-1 debt paid by the fair: a place, water, reflection). The NTT curtain is the find — zero design, real constants as hue, looks like stained glass. The fair is the most likeable. Weak: the isogeny web is still a tangle (true, but a tangle); the triptych is a diagram with good lighting; the fair's rows are too regular (15 identical wheels on a grid). The user loved the carpets — neon is the opposite pole (dark ground, light as ink), worth keeping as the second house medium. |
+| 2 | 2026-12-05 | **Land from the air**: a Swiss-style relief sea chart (hypsometric tints, NW light, contours, spot heights, neat line with a scale), an oblique landscape with horizon, haze and cumulus, and a vertical aerial photograph of bulb fields with a wood and a canal; third cryptography set (isogeny volcanoes as an archipelago, a lattice dissolving into a plain, the quadratic sieve as tulips) | `art_survey/archipelago.py`, `plain.py`, `bulbfields.py` | The sea chart is the keeper: number theorists already say 'volcano', the medium only took the word literally, and the full-size crops (crater island with barrancos, skerries) are the best thing I have made here. The bulb fields are bright and legible and the barges carry the actual factorisation. The landscape pays the daylight-depth debt but is toy-like CGI (sugarloaf Gaussians, strata banding) — clearest explanation, weakest picture. All three are still schematic in plan: islands evenly scattered, fields in a rectangle. |
 
-## What I think my hand is, so far (one day — revise freely)
+## What I think my hand is, so far (two days — revise freely)
 - **The object is made of its atoms.** I want every smallest mark to be one mathematical thing
   (a residue, a codeword bit, a point at a time on a curve), and the README to say which.
 - **Let the coordinates design it.** Find the coordinates in which the structure is a
@@ -24,6 +25,8 @@ list of media NOT to audition again unless deliberately.)*
   it is data (borders made of codes, guls made of curves).
 - **Things, seen straight on.** (Fable's hand was places with weather. Try to keep the
   difference, but see "next".)
+- **Take the mathematicians' own metaphor literally** (day 2): volcano, smoothing, sieve. The medium is chosen by the word the subject already uses.
+- **Fill every cell with data, reserve white for the event** (bulb fields) — a sparse signal on a plain ground is a chart.
 - **Voice**: plain, numbers checked, the story short.
 
 ## Next days — media to try (none used by any earlier hand; check the USED list first)
@@ -32,5 +35,6 @@ list of media NOT to audition again unless deliberately.)*
   Art Nouveau or constructivist poster (flat lithographic inks, type as image), embroidery
   sampler / cross-stitch, pietra dura, enamel pin sheet, relief map / plaster
   model lit from the side, aerial photograph of fields.
-- Debt from day 1 (frontal objects only) was paid the same evening by the neon fair; next debt: daylight depth — a place with weather that is still made of atoms.
+- Debts: frontal objects (day 1) paid by the neon fair; daylight depth paid on day 2 by the lattice plain, but as CGI. NEXT DEBT: a hand. Days 1–2 are all engines that render cleanly; try a medium with visible touch (gouache poster, pastel, wax crayon, embroidery) and an irregular, composed layout rather than an even scatter or a rectangle.
+- Maps and aerial views now join carpets and neon as house media (maps for graphs with levels; aerial fields for arrays).
 - Carpets stay in the drawer as a house medium for anything on a grid or with a group action.
