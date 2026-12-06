@@ -1,0 +1,12 @@
+key 1  N=    64  round-off: basis directions recovered to  8.07 deg   Gaussian: "recovered" 48.61 deg,  cov/sigma^2 = [1.096 +0.144 0.869]  mean|e| 0.409 vs 0.928
+key 2  N=   256  round-off: basis directions recovered to  3.46 deg   Gaussian: "recovered" 41.19 deg,  cov/sigma^2 = [0.999 +0.084 0.945]  mean|e| 0.423 vs 0.984
+key 3  N=  1024  round-off: basis directions recovered to  0.67 deg   Gaussian: "recovered" 43.50 deg,  cov/sigma^2 = [0.955 +0.026 0.995]  mean|e| 0.389 vs 0.870
+key 4  N=  4096  round-off: basis directions recovered to  0.89 deg   Gaussian: "recovered" 35.31 deg,  cov/sigma^2 = [1.000 -0.005 0.987]  mean|e| 0.396 vs 1.011
+key 5  N= 16384  round-off: basis directions recovered to  0.16 deg   Gaussian: "recovered" 44.78 deg,  cov/sigma^2 = [0.989 +0.003 0.995]  mean|e| 0.404 vs 0.903
+N=    16  median angle error  11.35 deg   ( x sqrt(N) =   45.4)
+N=    64  median angle error   5.62 deg   ( x sqrt(N) =   45.0)
+N=   256  median angle error   2.96 deg   ( x sqrt(N) =   47.4)
+N=  1024  median angle error   1.65 deg   ( x sqrt(N) =   52.9)
+N=  4096  median angle error   0.70 deg   ( x sqrt(N) =   45.0)
+N= 16384  median angle error   0.33 deg   ( x sqrt(N) =   42.8)
+N= 65536  median angle error   0.20 deg   ( x sqrt(N) =   49.9)
