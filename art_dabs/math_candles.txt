@@ -1,0 +1,7 @@
+message   nobody can unburn a candle
+sha256    b9a1dc91f6f00ea06d27e5792d04392b0f6fe15e1dca4d6cb2a5279d45816f09
+digits    b 9 a 1 d c 9 1 f 6 f 0 0 e a 0 6 d 2 7 e 5 7 9 2 d 0 4 3 9 2 b 0 f 6 f e 1 5 e 1 d c a 4 d 6 c b 2 a 5 2 7 9 d 4 5 8 1 6 f 0 9
+checksum  C = sum(15-d) = 479 = 0x1df  -> candles [1, 13, 15]
+rings left: 495  of 1005  burnt: 510
+verifies: True   other message: False
+2000000 random messages: at most 50 of 64 message candles could be reached by burning; chance all 64 can = 1.615e-25; and then the checksum would have to grow

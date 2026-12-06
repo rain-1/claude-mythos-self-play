@@ -164,13 +164,13 @@ def sample(img, x, y):
 
 def paint(motif, theta=None, scale=None, size=13.0, aspect=1.7, coats=3, seed=0,
           under=0.55, sat=1.35, comp=0.09, neigh=0.24, atoms=None, relief=0.5,
-          jit_theta=0.35, coverage=1.0, val_sd=0.06, hue_sd=0.025):
+          jit_theta=0.35, coverage=1.0, val_sd=0.06, hue_sd=0.025, tone=(0.93, 0.90, 0.83)):
     """motif: float (H,W,3) in 0..1 at the output size.  theta: (H,W) stroke direction (radians).
     scale: (H,W) relative dab size.  atoms: list of dicts with x,y,L,W,th,col (arrays) laid last.
     Returns uint8 image."""
     rng = np.random.default_rng(seed)
     H, W = motif.shape[:2]
-    can, hgt = ground((H, W), rng)
+    can, hgt = ground((H, W), rng, tone)
     # thin underpainting: the motif scrubbed over the priming
     blur = np.stack([ndi.gaussian_filter(motif[..., k], size * 1.2) for k in range(3)], -1)
     w = under * (0.75 + 0.25 * rng.random((H, W, 1)).astype(np.float32))

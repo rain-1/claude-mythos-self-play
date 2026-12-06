@@ -1,0 +1,5 @@
+N=  1024  known covariance: sd*sqrtN =   84.9 deg (theory 89.9)   whitened by the sample covariance:   45.1 deg (theory 50.5)   median|err|*sqrtN =  30.4
+N=  4096  known covariance: sd*sqrtN =   96.7 deg (theory 89.9)   whitened by the sample covariance:   48.4 deg (theory 50.5)   median|err|*sqrtN =  32.6
+N= 16384  known covariance: sd*sqrtN =   85.3 deg (theory 89.9)   whitened by the sample covariance:   50.0 deg (theory 50.5)   median|err|*sqrtN =  33.7
+score with -0 uv:  Var =  56.79   sd/4.8 =  90.0 deg
+score with -3.6 uv:  Var =  17.90   sd/4.8 =  50.5 deg
