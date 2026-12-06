@@ -95,7 +95,7 @@ not do, because of the **three candles on the brass tray**: they spell Σ(15 −
 The skyline is the curve y² = x³ − 3x + 1 (an island and a headland; the vertical is scaled by ½,
 which keeps straight lines straight). The lake is the x-axis, so **the reflection of a point is
 its inverse** — that is all the reflection is. G is the lantern on the island at x = −0.24, and
-a lantern stands at every multiple nG up to 8 that falls in the picture (4G is 6 km down the
+a lantern stands at every multiple nG up to 8 that falls in the picture (4G is far down the
 coast at x = 8.9). A lantern carries n small lamps on a mast if it is +n, and n lamps hanging
 below it if it is −n; turn the picture upside down and every sign changes, as it should.
 
@@ -106,7 +106,7 @@ line through +2 and +5 goes into the water and stops at the reflection of +7.
 
 This is the one picture of the four that is about why the thing works rather than how it breaks.
 The harbour breaks it too: Shor's algorithm on this group is the same harbour with a two-dimensional
-grating, and needs fewer qubits than RSA does.
+grating, and at real key sizes it needs fewer qubits than RSA-2048 does.
 
 ## Six ideas, four built
 
