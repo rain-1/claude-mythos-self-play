@@ -124,8 +124,8 @@ fin 16 metres tall at this scale, and it takes 1.08 million steps to walk back d
 
 **How far I followed it** (`math/boole.py`, rigorous ball arithmetic at 30,000 bits, with
 the error radius printed as it goes): see `math/boole_records.txt`. The records of |*x*ₙ| are
-2.36, 3.60, 24.6, 32.9, 1469.6, 2083.4 and then **10,274.4**; after that the orbit is on one
-single descent that cannot end before about step 5.9 × 10⁷. So "bounded" would need the
+2.36, 3.60, 24.6, 32.9, 1469.6 (step 1506), 2083.4 (step 1,127,103) and then **10,274.4** (step 5,224,772); after that the orbit is on one
+single descent that began at step 5,224,772 and cannot end before about step 5.8 × 10⁷ (the long run had passed step 3 × 10⁷ with no new record when I stopped it). So "bounded" would need the
 orbit of 2 to behave unlike every typical point (the map preserves length on the line and
 is ergodic, so almost every orbit is unbounded) — but for the particular point 2 nobody knows,
 and a picture of its first 1506 steps is a picture of a question, not an answer.

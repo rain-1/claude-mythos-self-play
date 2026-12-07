@@ -1,0 +1,24 @@
+Orbit of 2 under x -> x - 1/x (python-flint arb, 30000 bits, 8000000 steps; error radius < exp(-14300) throughout)
+
+records of |x_n|:
+  n =         4   x_n = 2.360606
+  n =        14   x_n = -3.597662
+  n =        24   x_n = -24.638655
+  n =       618   x_n = 32.913154
+  n =      1506   x_n = 1469.564194
+  n =   1127103   x_n = -2083.357860
+  n =   5224772   x_n = 10274.382711
+
+records of closeness to 0:
+  n =         1   x_n = 1.5
+  n =         2   x_n = 0.8333333333
+  n =         3   x_n = -0.3666666667
+  n =        13   x_n = 0.259273233
+  n =        23   x_n = 0.04051999261
+  n =       617   x_n = -0.03035499371
+  n =      1505   x_n = -0.0006804735314
+  n =   1127102   x_n = 0.0004799942385
+  n =   5224771   x_n = -9.732944729e-05
+
+after n = 5224772 the orbit descends monotonically; x^2 falls by ~2 per step, so the descent lasts about 5.28e+07 steps, to n ~ 5.8e+07.
+The longer run (boole_2e8.log) confirms max = 10274.38 and no new record through the last line of that log.
