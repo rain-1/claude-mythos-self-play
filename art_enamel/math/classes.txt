@@ -1,0 +1,34 @@
+p 11 N 1023 {3: 1, 11: 1, 31: 1}
+   four-light patterns that are 3 -th powers: 110 of 330 = 0.3333 (random: 0.3333 )
+   four-light patterns that are 11 -th powers: 30 of 330 = 0.0909 (random: 0.0909 )
+   four-light patterns that are 31 -th powers: 0 of 330 = 0.0 (random: 0.0323 )
+   weight 2 : generators 0 of 55
+   weight 4 : generators 200 of 330
+   weight 6 : generators 300 of 462
+   weight 8 : generators 100 of 165
+   weight 10 : generators 0 of 11
+p 13 N 4095 {3: 2, 5: 1, 7: 1, 13: 1}
+   four-light patterns that are 3 -th powers: 325 of 715 = 0.4545 (random: 0.3333 )
+   four-light patterns that are 5 -th powers: 195 of 715 = 0.2727 (random: 0.2 )
+   four-light patterns that are 7 -th powers: 208 of 715 = 0.2909 (random: 0.1429 )
+   four-light patterns that are 13 -th powers: 55 of 715 = 0.0769 (random: 0.0769 )
+   weight 2 : generators 0 of 78
+   weight 4 : generators 144 of 715
+   weight 6 : generators 1008 of 1716
+   weight 8 : generators 432 of 1287
+   weight 10 : generators 144 of 286
+   weight 12 : generators 0 of 13
+p 19 N 262143 {3: 3, 7: 1, 19: 1, 73: 1}
+   four-light patterns that are 3 -th powers: 1482 of 3876 = 0.3824 (random: 0.3333 )
+   four-light patterns that are 7 -th powers: 342 of 3876 = 0.0882 (random: 0.1429 )
+   four-light patterns that are 19 -th powers: 204 of 3876 = 0.0526 (random: 0.0526 )
+   four-light patterns that are 73 -th powers: 114 of 3876 = 0.0294 (random: 0.0137 )
+   weight 2 : generators 0 of 171
+   weight 4 : generators 1944 of 3876
+   weight 6 : generators 14904 of 27132
+   weight 8 : generators 38232 of 75582
+   weight 10 : generators 52164 of 92378
+   weight 12 : generators 26568 of 50388
+   weight 14 : generators 5832 of 11628
+   weight 16 : generators 324 of 969
+   weight 18 : generators 0 of 19
