@@ -19,6 +19,34 @@ products of two class transpositions), 14690 (primes of the form a²+1).
 
 ![The Odd Side of the Street](odd_side.png)
 
+## The series: Three Towers (`towers.py`)
+Made afterwards, on request, as the settled form: the integers wound on a log helix with the
+modulus as one turn, a map of the integers as strings, the same lake and the same night.
+
+![Three Towers](three_towers.png)
+
+**840 Nights** (above) — a permutation whose cycles are 1, 2, 3, 4, 5, 7, 8 long: the tower returns after 840 steps.
+
+**Every Odd Number** — 3072×4096, 240 to a turn, 0…5,759. The product τ₀₍₂₎,₁₍₄₎ · τ₀₍₂₎,₁₍₆₎.
+Every lantern I followed comes home, and the lengths of the journeys are 3, 5, 7, 9, … with each
+length about half as common as the one before (below 200,000: one sixth fixed, then 61,111 /
+45,370 / 27,624 / … down to two cycles of length 35). If every odd length really occurs — which
+I observed and did not prove — each lantern returns but the tower never does. Colour = cycle length,
+amber 3 → red → pink → violet → blue → green → white 17+; tall lanterns are 11 and longer.
+
+![Every Odd Number](every_odd_number.png)
+
+**All Strings Lead Down** — 3072×4096, 96 to a turn, 1…2,495. The Collatz map n → n/2 or (3n+1)/2.
+Every string from every lantern ends at the one large lantern at the foot, which is 1; that this
+goes on for ever is the Collatz conjecture. Colour = how many odd steps the number takes on the
+way: white 0 (powers of two), through yellow, red, violet, to blue-green at 44 and more (the
+longest here is 76). Strings to numbers above 2,495 are not drawn.
+
+![All Strings Lead Down](all_strings_lead_down.png)
+
+Rebuild: `python3 towers.py 3072 every_odd_number.png odd`, `python3 towers.py 3072 all_strings_lead_down.png collatz`.
+Ornament in all three: the lake, hills, watchers, the helix's starting angle.
+
 ## 840 Nights (`tower.py`)
 A class transposition τ swaps two disjoint residue classes of ℤ term by term. The answer on
 MO 129865 quotes the product σ = τ₁₈₍₂₈₎,₀₍₄₀₎ · τ₅₍₁₅₎,₄₍₄₂₎ as having order exactly 840, the
