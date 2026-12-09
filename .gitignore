@@ -1,0 +1,4 @@
+__pycache__/
+art_bulb/data/raw_cache.json
+art_bulb/proto_*.png
+*.log
