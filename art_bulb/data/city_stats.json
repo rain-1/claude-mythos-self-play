@@ -1,0 +1,387 @@
+{
+ "cars": 999,
+ "junctions": 1755,
+ "ends": [
+  [
+   [
+    "Existence",
+    "Reality"
+   ],
+   903
+  ],
+  [
+   [
+    "Mathematics",
+    "Number theory"
+   ],
+   61
+  ],
+  [
+   [
+    "Fiber"
+   ],
+   4
+  ],
+  [
+   [
+    "Board game",
+    "Game",
+    "Tabletop game"
+   ],
+   4
+  ],
+  [
+   [
+    "Natural resource",
+    "Non-renewable resource",
+    "Resource"
+   ],
+   3
+  ],
+  [
+   [
+    "Elementary particle",
+    "Particle physics",
+    "Standard Model"
+   ],
+   3
+  ],
+  [
+   [
+    "dead",
+    "Dependent and independent variables"
+   ],
+   2
+  ],
+  [
+   [
+    "Semiotics",
+    "Sign (semiotics)"
+   ],
+   2
+  ],
+  [
+   [
+    "Beethoven's musical style",
+    "Ludwig van Beethoven"
+   ],
+   1
+  ],
+  [
+   [
+    "Cultural impact of Michael Jackson",
+    "Michael Jackson"
+   ],
+   1
+  ],
+  [
+   [
+    "Gupta (king)",
+    "Gupta Empire"
+   ],
+   1
+  ],
+  [
+   [
+    "Democratic Republic of the Congo",
+    "Zaire"
+   ],
+   1
+  ],
+  [
+   [
+    "Capital of Japan",
+    "Tokyo"
+   ],
+   1
+  ],
+  [
+   [
+    "Capital of Indonesia",
+    "Jakarta"
+   ],
+   1
+  ],
+  [
+   [
+    "Constantinople",
+    "Istanbul"
+   ],
+   1
+  ],
+  [
+   [
+    "dead",
+    "Visual language"
+   ],
+   1
+  ],
+  [
+   [
+    "Coffee",
+    "Coffee preparation"
+   ],
+   1
+  ],
+  [
+   [
+    "Anger",
+    "Rage (emotion)"
+   ],
+   1
+  ],
+  [
+   [
+    "dead",
+    "Happiness"
+   ],
+   1
+  ],
+  [
+   [
+    "dead",
+    "Clinical significance"
+   ],
+   1
+  ],
+  [
+   [
+    "dead",
+    "Inhalation"
+   ],
+   1
+  ],
+  [
+   [
+    "Magnetic field",
+    "Magnetism"
+   ],
+   1
+  ],
+  [
+   [
+    "dead",
+    "Inorganic chemistry"
+   ],
+   1
+  ],
+  [
+   [
+    "dead",
+    "Eavesdropping"
+   ],
+   1
+  ],
+  [
+   [
+    "Dam",
+    "Gravity dam"
+   ],
+   1
+  ]
+ ],
+ "mean_hops": 9.6996996996997,
+ "max_hops": 28,
+ "top_roads": [
+  [
+   "Philosophy",
+   "Existence",
+   459
+  ],
+  [
+   "Truth",
+   "Reality",
+   427
+  ],
+  [
+   "Knowledge",
+   "Fact",
+   426
+  ],
+  [
+   "Fact",
+   "Truth",
+   426
+  ],
+  [
+   "Science",
+   "Knowledge",
+   258
+  ],
+  [
+   "Epistemology",
+   "Philosophy",
+   238
+  ],
+  [
+   "Natural science",
+   "Empiricism",
+   237
+  ],
+  [
+   "Empiricism",
+   "Epistemology",
+   237
+  ],
+  [
+   "Physics",
+   "Science",
+   216
+  ],
+  [
+   "Outline of physical science",
+   "Natural science",
+   206
+  ],
+  [
+   "Matter",
+   "Outline of physical science",
+   171
+  ],
+  [
+   "Planet",
+   "Hydrostatic equilibrium",
+   122
+  ],
+  [
+   "Hydrostatic equilibrium",
+   "Fluid mechanics",
+   122
+  ],
+  [
+   "Fluid mechanics",
+   "Physics",
+   122
+  ],
+  [
+   "Earth",
+   "Planet",
+   113
+  ],
+  [
+   "Meaning (philosophy)",
+   "Event (philosophy)",
+   107
+  ],
+  [
+   "Event (philosophy)",
+   "Philosophy",
+   107
+  ],
+  [
+   "Proposition",
+   "Meaning (philosophy)",
+   104
+  ],
+  [
+   "Scientific method",
+   "Empirical evidence",
+   99
+  ],
+  [
+   "Empirical evidence",
+   "Evidence",
+   99
+  ],
+  [
+   "Evidence",
+   "Proposition",
+   99
+  ],
+  [
+   "Geography",
+   "Earth",
+   91
+  ],
+  [
+   "Life",
+   "Matter",
+   91
+  ],
+  [
+   "Region",
+   "Geography",
+   89
+  ],
+  [
+   "Social science",
+   "Branches of science",
+   88
+  ],
+  [
+   "Branches of science",
+   "Basic research",
+   88
+  ],
+  [
+   "Basic research",
+   "Scientific method",
+   88
+  ],
+  [
+   "Scientific study",
+   "Knowledge",
+   84
+  ],
+  [
+   "Biology",
+   "Scientific study",
+   83
+  ],
+  [
+   "Abstract and concrete",
+   "Philosophy",
+   74
+  ],
+  [
+   "Information",
+   "Abstract and concrete",
+   68
+  ],
+  [
+   "Social group",
+   "Social science",
+   68
+  ],
+  [
+   "Society",
+   "Social group",
+   67
+  ],
+  [
+   "Continent",
+   "Region",
+   65
+  ],
+  [
+   "Chemistry",
+   "Matter",
+   64
+  ],
+  [
+   "Politics",
+   "Society",
+   63
+  ],
+  [
+   "Organism",
+   "Life",
+   63
+  ],
+  [
+   "Communication",
+   "Information",
+   57
+  ],
+  [
+   "State (polity)",
+   "Politics",
+   56
+  ],
+  [
+   "Cognition",
+   "Knowledge",
+   56
+  ]
+ ]
+}
