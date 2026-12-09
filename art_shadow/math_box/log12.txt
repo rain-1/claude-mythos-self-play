@@ -1,0 +1,6 @@
+2752 tasks
+nodes 82361736 solutions 0
+
+real	1m3.195s
+user	1m56.753s
+sys	0m8.012s
