@@ -7,17 +7,15 @@ wet reflections, and capsule figures whose bodies bend. One lantern = one intege
 Seeds: MathOverflow 440972 (which numbers are the sum of two palindromes?), 129865 (orders of
 products of two class transpositions), 14690 (primes of the form a²+1).
 
-| piece | size | what a lantern is |
-|---|---|---|
-| **840 Nights** | 3072×4096 | an integer 0…20,159 on a helix, 840 to a turn, height log(1+n/840) |
+**840 Nights** — 3072×4096. A lantern is an integer 0…20,159 on a helix, 840 to a turn, height log(1+n/840).
 
 ![840 Nights](nights_840.png)
 
-| **Two Mirrors** | 4096×2560 | a four-digit number; lit iff it is a sum of two palindromes |
+**Two Mirrors** — 4096×2560. A lantern is a four-digit number, lit iff it is a sum of two palindromes.
 
 ![Two Mirrors](two_mirrors.png)
 
-| **The Odd Side of the Street** | 4096×2304 | lamp a; lit iff a²+1 is prime |
+**The Odd Side of the Street** — 4096×2304. Lamp a is lit iff a²+1 is prime.
 
 ![The Odd Side of the Street](odd_side.png)
 
