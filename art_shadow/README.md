@@ -52,7 +52,29 @@ re-verified in exact rational arithmetic by an independent routine. Call a segme
 fewer than two new points *weak*, with deficit 2 − (points gained); a 13-chain with total deficit
 D has exactly D + 1 segments that gain three.
 
-SEARCH_RESULTS
+| allowed total deficit | nodes searched | time (4 cores) | chains up to symmetry and reversal |
+|---|---|---|---|
+| 12 segments, any deficit | 8.2·10⁷ | 1 min | **0** (the lower bound, re-proved in this scope) |
+| 13 segments, D = 0 | 2.1·10⁷ | 7 s | **2** (one bent wire, threaded two ways round its triangle) |
+| 13 segments, D ≤ 1 | 6.2·10⁸ | 2 min | **16** |
+| 13 segments, D ≤ 2 | 5.8·10⁹ | 22 min | **25** |
+
+(A class is counted as soon as one of its two directions has deficit ≤ D. D ≤ 3 would take about
+seven hours and was not run; the MO answer reports 80 solutions from a search whose scope it does
+not state, so I expect the rest at D ≥ 3.) What the 25 have in common:
+
+* every turning point is an integer point, although nothing in the search asks for that;
+* none uses a segment that gains nothing;
+* 10 of them stay inside [−1, 3]³ — **one step outside the box, exactly like the flat puzzle** —
+  and the other 15 go to −2 or 4; none stays closer;
+* the shortest of the 25 is unique: (0,0,0) → (0,2,2) → (0,−1,2) → (0,1,0) → (2,1,2) → (2,3,2) → (2,0,−1) →
+  (2,0,2) → (2,2,0) → (−1,2,0) → (1,2,2) → (1,0,2) → (1,0,−1) → (1,2,1), of length
+  **16 + 15√2 ≈ 37.21** (the D = 0 wire is 62.29 long). That is the wire in the picture.
+
+Conjectures (true for all 25; completing D ≥ 3 would settle them for chains on lattice lines):
+1. every 13-segment chain through the 27 points leaves the box by at least one full unit;
+2. the shortest such chain has length 16 + 15√2;
+3. in a 13-segment chain on lattice lines every turning point is a lattice point.
 
 ---
 
